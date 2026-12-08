@@ -5,19 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>SENTINEL board case · agenticvaults</title>
-<meta name="claude:search" content="An eight-step interactive board case for expanding post-quantum protection and autonomous response across a medical device fleet. The reader steps through the current position, two board-level risks, a phased rollout simulation, live crypto-agility, a manual alert queue versus SENTINEL automated response, an editable value worksheet and the rollout ask. Dark command-centre look with a gold accent and a collapsible step sidebar; also called a board deck, business case walkthrough or CISO briefing.">
+<meta name="claude:search" content="A ten-step interactive board case for bringing a medical device fleet from zero to post-quantum protection. The reader sees the current exposure and two board-level risks, onboards the first devices through a four-step PQC proxy deployment wizard that generates config and install artifacts, runs a phased fleet rollout, pushes a live algorithm change, compares manual alert handling with SENTINEL automated response, edits a value worksheet, reviews the board ask and submits a signed compliance evidence pack to a healthcare regulator in a simulation. Dark command-centre look with a gold accent and a collapsible step sidebar; also called a board deck, CISO briefing or business case walkthrough.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: board briefing — calm, exact, every number earned.
-   IDEA: a command-centre console the CISO walks through step by step.
-   PICTURE: the live fleet grid, cohort console and response queue on each screen.
+   IDEA: a command-centre console the CISO walks through, from zero protection to evidence filed.
+   PICTURE: fleet grid, the proxy deployment wizard, cohort console, response queue, evidence pack.
    COLOUR+TYPE: AI Governance Command Center palette — near-black, gold accent; Space Grotesk / DM Sans / JetBrains Mono.
    LAYOUT: collapsible step rail left, one screen of content right; stacks to a drawer below 1024px. */
 :root{
   color-scheme:dark;
-  /* AI Governance Command Center palette — fixed values */
   --bg:#06060B; --surface:#0E0E16; --surface2:#12121B; --surface3:#0A0A11;
   --border:#252535; --border-soft:#1A1A26; --grid:#22222F; --border-light:#2E2E42;
   --white:#F0EDE6; --body:#B4B4C4; --muted:#8E8EA3; --dim:#55556A;
@@ -47,8 +46,6 @@ button,input,select{font:inherit;color:inherit}
   @keyframes spin{to{transform:rotate(360deg)}}
   .fade-in{animation:fadeIn .35s ease-out both}
   .app{display:flex;min-height:100vh;min-height:100dvh}
-
-  /* ── Sidebar ── */
   .sidebar{width:var(--side);background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;bottom:0;left:0;overflow-y:auto;overflow-x:hidden;z-index:50;transition:width .22s ease,transform .25s ease;padding-bottom:env(safe-area-inset-bottom);-webkit-overflow-scrolling:touch}
   .brand{display:flex;align-items:center;gap:10px;padding:18px 16px 16px 18px;padding-top:calc(18px + env(safe-area-inset-top));border-bottom:1px solid var(--border)}
   .brand img{width:38px;height:auto;flex-shrink:0;display:block}
@@ -62,7 +59,7 @@ button,input,select{font:inherit;color:inherit}
   .context-label{font-size:11px;color:var(--muted);margin-bottom:3px}
   .context-val{font-size:13px;font-weight:600;line-height:1.4}
   .steps{padding:6px 10px;flex:1}
-  .step{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 12px;border-radius:9px;cursor:pointer;margin-bottom:2px;background:none;border:0;text-align:left}
+  .step{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:7px 12px;border-radius:9px;cursor:pointer;margin-bottom:2px;background:none;border:0;text-align:left}
   .step:hover{background:var(--surface2)}
   .step.active{background:var(--gold-dim)}
   .step-num{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:var(--fm);flex-shrink:0;border:1.5px solid var(--border-light);color:var(--muted)}
@@ -79,8 +76,6 @@ button,input,select{font:inherit;color:inherit}
   .threat-dot{width:6px;height:6px;border-radius:50%;background:var(--red);flex-shrink:0;animation:blink 2s infinite}
   .threat-row.resolved{color:var(--emerald)}
   .threat-row.resolved .threat-dot{background:var(--emerald);animation:none}
-
-  /* Collapsed rail (desktop) */
   body.collapsed .sidebar{width:var(--rail)}
   body.collapsed .brand{flex-direction:column;padding:14px 8px;padding-top:calc(14px + env(safe-area-inset-top));gap:10px}
   body.collapsed .brand-text,body.collapsed .context-box,body.collapsed .threat-mini,body.collapsed .step-label{display:none}
@@ -88,8 +83,6 @@ button,input,select{font:inherit;color:inherit}
   body.collapsed .steps{padding:8px}
   body.collapsed .step{justify-content:center;padding:8px 0}
   body.collapsed .main{margin-left:var(--rail)}
-
-  /* ── Main ── */
   .main{margin-left:var(--side);flex:1;min-height:100vh;min-height:100dvh;min-width:0;transition:margin-left .22s ease}
   .topbar{position:-webkit-sticky;position:sticky;top:0;z-index:10;background:rgba(6,6,11,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:14px 40px;padding-top:calc(14px + env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;gap:10px}
   .topbar-left{display:flex;align-items:center;gap:10px;min-width:0}
@@ -104,7 +97,6 @@ button,input,select{font:inherit;color:inherit}
   .sidebar-overlay.active{display:block}
   .content{padding:40px;padding-bottom:calc(48px + env(safe-area-inset-bottom));max-width:1140px;width:100%}
 </style>
-<a href="#content" class="skip" style="position:absolute;left:-999px">Skip to content</a>
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 <div class="app">
   <nav class="sidebar" id="sidebar" aria-label="Board case steps">
@@ -120,7 +112,7 @@ button,input,select{font:inherit;color:inherit}
     </div>
     <div class="context-box">
       <div class="context-label">Prepared for</div>
-      <div class="context-val">CISO, Butterfly Network<br><span style="color:var(--muted);font-weight:500">1,500 devices protected today</span></div>
+      <div class="context-val">CISO, Butterfly Network<br><span id="ctxFleet" style="color:var(--muted);font-weight:500"></span></div>
     </div>
     <div class="steps" id="steps"></div>
     <div class="threat-mini" id="threatBox" aria-live="polite">
@@ -146,7 +138,7 @@ button,input,select{font:inherit;color:inherit}
 
 <style>
   h1.screen-title{font-family:var(--fd);font-size:clamp(26px,4vw,34px);line-height:1.1;font-weight:700;margin-bottom:10px;letter-spacing:-.02em;text-wrap:balance}
-  .screen-sub{color:var(--body);font-size:16px;margin-bottom:28px;line-height:1.6;max-width:760px}
+  .screen-sub{color:var(--body);font-size:16px;margin-bottom:28px;line-height:1.6;max-width:780px}
   .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px}
   .grid-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
   .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -156,8 +148,8 @@ button,input,select{font:inherit;color:inherit}
   .kv-row:last-child{border-bottom:none}
   .kv-key{color:var(--muted)}
   .kv-val{font-family:var(--fm);font-weight:500;text-align:right}
-  .bad{color:var(--red)} .good{color:var(--emerald)} .warn{color:var(--gold)} .tealc{color:var(--gold)} .purp{color:var(--purple)} .bluec{color:var(--blue)}
-  .btn{font-family:var(--fd);font-weight:600;font-size:15px;min-height:44px;padding:12px 24px;border-radius:10px;border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,border-color .15s,transform .15s;-webkit-appearance:none;appearance:none;text-align:center}
+  .bad{color:var(--red)} .good{color:var(--emerald)} .warn{color:var(--gold)} .purp{color:var(--purple)} .bluec{color:var(--blue)}
+  .btn{font-family:var(--fd);font-weight:600;font-size:15px;min-height:44px;padding:12px 24px;border-radius:10px;border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,border-color .15s;-webkit-appearance:none;appearance:none;text-align:center}
   .btn-primary{background:var(--gold);color:var(--gold-ink)}
   .btn-primary:hover{background:var(--gold-hover)}
   .btn-primary:disabled{background:var(--surface2);color:var(--dim);cursor:not-allowed;border:1px solid var(--border)}
@@ -166,10 +158,11 @@ button,input,select{font:inherit;color:inherit}
   .btn-ghost:disabled{opacity:.5;cursor:not-allowed}
   .btn-sm{min-height:38px;padding:7px 14px;font-size:13px;border-radius:8px}
   .row-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;align-items:center}
+  .hint{font-size:13px;color:var(--muted)}
   .callout{padding:14px 18px;border-radius:10px;border-left:3px solid var(--gold);background:var(--gold-dim);font-size:14px;line-height:1.6;margin:18px 0;color:var(--body)}
   .callout strong{color:var(--gold)}
   .callout.red{border-left-color:var(--red);background:var(--red-dim)} .callout.red strong{color:var(--red)}
-  .callout.amber{border-left-color:var(--blue);background:var(--blue-dim)} .callout.amber strong{color:var(--blue)}
+  .callout.blue{border-left-color:var(--blue);background:var(--blue-dim)} .callout.blue strong{color:var(--blue)}
   .callout.purple{border-left-color:var(--purple);background:var(--purple-dim)} .callout.purple strong{color:var(--purple)}
   .banner-done{display:flex;align-items:center;gap:10px;padding:16px 20px;background:var(--emerald-dim);border:1px solid var(--emerald-line);border-radius:12px;margin-top:20px;font-size:14px;font-weight:600;color:var(--emerald)}
   .metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
@@ -178,7 +171,8 @@ button,input,select{font:inherit;color:inherit}
   .metric-label{font-size:12px;color:var(--muted);margin-top:4px}
   .progress-track{height:8px;background:var(--surface3);border:1px solid var(--border-soft);border-radius:100px;overflow:hidden;margin:12px 0}
   .progress-fill{height:100%;background:var(--emerald);border-radius:100px;width:0;transition:width .6s ease}
-  .spinner{width:15px;height:15px;border:2px solid rgba(36,23,3,.3);border-top-color:var(--gold-ink);border-radius:50%;animation:spin .7s linear infinite;display:inline-block}
+  .spinner{width:15px;height:15px;border:2px solid rgba(36,23,3,.3);border-top-color:var(--gold-ink);border-radius:50%;animation:spin .7s linear infinite;display:inline-block;flex-shrink:0}
+  .spinner.light{border-color:rgba(240,237,230,.2);border-top-color:var(--gold)}
   .dots{display:grid;grid-template-columns:repeat(40,minmax(0,1fr));gap:4px;margin:6px 0 14px}
   .dot{aspect-ratio:1/1;border-radius:2px;background:rgba(248,113,113,.55);transition:background .35s}
   @supports not (aspect-ratio:1/1){.dot{height:0;padding-bottom:100%}}
@@ -186,10 +180,11 @@ button,input,select{font:inherit;color:inherit}
   .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--body)}
   .legend span{display:inline-flex;align-items:center;gap:6px}
   .sw{width:10px;height:10px;border-radius:2px;display:inline-block}
-  input.num{background:var(--surface3);border:1px solid var(--border-light);color:var(--white);font-family:var(--fm);font-size:16px;padding:9px 10px;border-radius:8px;width:140px;max-width:100%;-webkit-appearance:none;appearance:none}
-  input.num:focus{border-color:var(--gold);outline:none}
-  select{background:var(--surface3);border:1px solid var(--border-light);color:var(--white);font-family:var(--fm);font-size:16px;min-height:40px;padding:8px 32px 8px 10px;border-radius:8px;-webkit-appearance:none;appearance:none;max-width:100%;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5' fill='none' stroke='%238E8EA3' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+  input.num,.field input,.field select{background:var(--surface3);border:1px solid var(--border-light);color:var(--white);font-size:16px;padding:9px 12px;border-radius:8px;-webkit-appearance:none;appearance:none;max-width:100%}
+  input.num{font-family:var(--fm);width:140px}
+  input.num:focus,.field input:focus,.field select:focus{border-color:var(--gold);outline:none}
+  select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5' fill='none' stroke='%238E8EA3' stroke-width='1.6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 12px center!important;padding-right:34px!important}
+  .console-sel{background:var(--surface3);border:1px solid var(--border-light);color:var(--white);font-family:var(--fm);font-size:16px;min-height:40px;padding:8px 10px;border-radius:8px;-webkit-appearance:none;appearance:none;max-width:100%}
   .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
   table.t{width:100%;border-collapse:collapse;font-size:14px}
   table.t th{text-align:left;color:var(--muted);font-weight:600;font-size:12px;padding:8px 10px;border-bottom:1px solid var(--border)}
@@ -208,7 +203,7 @@ button,input,select{font:inherit;color:inherit}
   .flow-step .h{font-weight:600;font-size:14px;margin-bottom:4px}
   .flow-step .d{font-size:13px;color:var(--body);line-height:1.45}
   .log{background:var(--surface3);border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-family:var(--fm);font-size:12.5px;line-height:1.8;min-height:120px;color:var(--muted);max-height:220px;overflow:auto;overflow-wrap:anywhere;-webkit-overflow-scrolling:touch}
-  .log .ok{color:var(--emerald)} .log .hi{color:var(--cyan)} .log .wa{color:var(--gold)}
+  .log .ok{color:var(--emerald)} .log .hi{color:var(--cyan)}
   .tier{border-radius:12px;padding:18px;border:1px solid var(--border);background:var(--surface)}
   .tier h4{font-family:var(--fd);font-size:16px;margin-bottom:4px}
   .tier p{font-size:13.5px;color:var(--body);line-height:1.5}
@@ -226,32 +221,104 @@ button,input,select{font:inherit;color:inherit}
   .ask h4{font-family:var(--fd);font-size:16px;margin-bottom:4px}
   .ask p{font-size:13.5px;color:var(--body);line-height:1.5}
   .input-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+  .decision{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 18px;margin:0 0 16px;border-radius:12px;background:var(--red-dim);border:1px solid var(--red-line)}
+  .decision .d-text{flex:1 1 260px}
+  .decision .d-k{font-size:12px;color:var(--red);font-weight:700;margin-bottom:2px}
+  .decision .d-t{font-size:14.5px;font-weight:600}
+  .decision .d-s{font-size:13px;color:var(--body);margin-top:2px}
+  .decision .d-btns{display:flex;gap:10px;flex-wrap:wrap}
 
-  /* ── Tablet & phone ── */
+  /* ── Deploy PQC Proxy wizard ── */
+  .wiz-head{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+  .wiz-head h3{font-family:var(--fd);font-size:20px;font-weight:700}
+  .wiz-sub{font-size:14px;color:var(--body);margin-bottom:18px}
+  .stepper{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .stepper .s{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-weight:700;font-size:13px;background:var(--surface2);border:1px solid var(--border-light);color:var(--muted)}
+  .stepper .s.on{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+  .stepper .s.done{background:var(--emerald-dim);border-color:var(--emerald-line);color:var(--emerald)}
+  .stepper .chev{color:var(--dim);font-size:13px}
+  .stepper .lbl{margin-left:8px;font-size:14px;color:var(--body)}
+  .choice{display:block;width:100%;text-align:left;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:12px;cursor:pointer;transition:border-color .15s,background .15s}
+  .choice:hover{border-color:var(--border-light)}
+  .choice.sel{border-color:var(--gold);background:var(--gold-dim)}
+  .choice .c-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+  .choice .c-name{font-family:var(--fd);font-weight:600;font-size:16px}
+  .choice .c-kind{font-family:var(--fm);font-size:12px;color:var(--muted)}
+  .choice .c-desc{font-size:14px;color:var(--body);margin:4px 0 10px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;padding:4px 10px;border-radius:8px;border:1px solid var(--emerald-line);background:var(--emerald-dim);color:var(--emerald);font-weight:500}
+  .chip.add{border-color:var(--border-light);background:var(--surface2);color:var(--body);cursor:pointer}
+  .chip.add:hover{border-color:var(--gold-line);color:var(--white)}
+  .chip button{background:none;border:0;color:inherit;cursor:pointer;font-size:14px;line-height:1;padding:0 0 0 2px}
+  .wbanner{display:flex;gap:10px;padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.5;margin-bottom:16px}
+  .wbanner.gold{background:var(--gold-dim);border:1px solid var(--gold-line);color:var(--gold)}
+  .wbanner.blue{background:var(--blue-dim);border:1px solid var(--blue-line);color:var(--blue)}
+  .wbanner.green{background:var(--emerald-dim);border:1px solid var(--emerald-line);color:var(--emerald)}
+  .wbanner code,.wcode code{font-family:var(--fm);font-size:13px;background:var(--surface3);padding:1px 6px;border-radius:5px;color:var(--white)}
+  .fgrid{display:grid;gap:14px;margin-bottom:14px}
+  .fgrid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fgrid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .field label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}
+  .field input,.field select{width:100%}
+  .field input.bad{border-color:var(--red)}
+  .ferr{font-size:12.5px;color:var(--red);margin-top:4px;min-height:0}
+  .check{display:flex;align-items:center;gap:10px;font-size:14px;min-height:44px;cursor:pointer}
+  .check input{width:20px;height:20px;accent-color:var(--gold)}
+  .wnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+  .review .kv-val{font-family:var(--fb);font-weight:600;color:var(--white)}
+  .token{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:10px;background:var(--gold-dim);border:1px solid var(--gold-line);margin-bottom:14px}
+  .token .tk-l{font-size:13px;color:var(--gold);font-weight:600}
+  .token code{font-family:var(--fm);font-size:13px;color:var(--gold);overflow-wrap:anywhere}
+  .tabs{display:flex;gap:2px;border-bottom:1px solid var(--border);overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:10px 14px;font-size:13.5px;cursor:pointer;white-space:nowrap}
+  .tabs button.on{color:var(--white);border-bottom-color:var(--gold)}
+  .codebox{position:relative;background:var(--surface3);border:1px solid var(--border);border-top:0;border-radius:0 0 10px 10px}
+  .codebox pre{font-family:var(--fm);font-size:12.5px;line-height:1.65;color:var(--body);padding:14px 16px;max-height:300px;overflow:auto;-webkit-overflow-scrolling:touch;white-space:pre}
+  .codebox .cp{position:absolute;top:8px;right:8px}
+  .conn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin-top:10px}
+  .conn div{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted)}
+  .conn i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--border-light);flex-shrink:0}
+  .conn .ok{color:var(--emerald)} .conn .ok i{background:var(--emerald);border-color:var(--emerald)}
+
+  /* ── Evidence submission ── */
+  .ev-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--border-soft)}
+  .ev-row:last-child{border-bottom:0}
+  .ev-ic{width:18px;height:18px;border-radius:50%;margin-top:3px;border:1.5px solid var(--border-light)}
+  .ev-ic.ok{background:var(--emerald);border-color:var(--emerald)}
+  .ev-ic.miss{border-color:var(--red)}
+  .ev-t{font-size:14.5px;font-weight:600}
+  .ev-d{font-size:13px;color:var(--muted)}
+  .ev-sig{font-family:var(--fm);font-size:11.5px;color:var(--purple);overflow-wrap:anywhere}
+  .ev-right{text-align:right;font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .timeline{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+  .timeline div{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted)}
+  .timeline .ok{color:var(--emerald)}
+  .timeline i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--border-light);flex-shrink:0}
+  .timeline .ok i{background:var(--emerald);border-color:var(--emerald)}
+
   @media (max-width:1024px){
     .sidebar{transform:translateX(-100%);width:min(var(--side),86vw);box-shadow:0 0 40px rgba(0,0,0,.5)}
     .sidebar.open{transform:none}
     body.collapsed .sidebar{width:min(var(--side),86vw)}
     body.collapsed .brand{flex-direction:row;padding:18px 16px 16px 18px}
     body.collapsed .brand-text,body.collapsed .context-box,body.collapsed .threat-mini,body.collapsed .step-label{display:block}
-    body.collapsed .step{justify-content:flex-start;padding:8px 12px}
+    body.collapsed .step{justify-content:flex-start;padding:7px 12px}
     .main,body.collapsed .main{margin-left:0}
     .menu-btn{display:inline-flex}
     .content{padding:24px 18px;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     .topbar{padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top))}
     .grid-3,.grid-4,.flow{grid-template-columns:repeat(2,minmax(0,1fr))}
     .dots{gap:3px}
-    .collapse-btn{display:flex}
     .collapse-btn svg{transform:none!important}
     .topbar-brand{display:flex}
     .topbar-step,.topbar-title{display:none}
   }
   @media (max-width:760px){
-    .grid-2{grid-template-columns:minmax(0,1fr)}
-    .topbar-step{display:none}
+    .grid-2,.fgrid.c2,.fgrid.c3{grid-template-columns:minmax(0,1fr)}
+    .stepper .lbl{flex-basis:100%;margin:6px 0 0}
   }
   @media (max-width:600px){
-    .grid-3,.grid-4,.flow,.metric-grid{grid-template-columns:minmax(0,1fr)}
+    .grid-3,.grid-4,.flow,.metric-grid,.conn{grid-template-columns:minmax(0,1fr)}
     .grid-4.keep2{grid-template-columns:repeat(2,minmax(0,1fr))}
     .topbar-badge{padding:4px 10px}
     .card{padding:18px}
@@ -262,23 +329,26 @@ button,input,select{font:inherit;color:inherit}
     .row-actions .btn{width:100%}
     .kv-row{font-size:13.5px}
     .ask{padding:16px}
+    .wnav .btn{flex:1}
+    .ev-row{grid-template-columns:22px minmax(0,1fr)}
+    .ev-right{grid-column:2;text-align:left}
   }
 </style>
 
 <script>
 {
 const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mqMobile = window.matchMedia('(max-width:1024px)');
 const store = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} } };
 
-// ── Side panel: collapse on desktop, drawer on tablet/phone ──
+/* ── Side panel ── */
 function setCollapsed(c){
   document.body.classList.toggle('collapsed', c);
   const b=$('collapseBtn'); b.setAttribute('aria-expanded', String(!c)); b.setAttribute('aria-label', c?'Expand side panel':'Collapse side panel'); b.title=b.getAttribute('aria-label');
   store.set('sentinel.sidebarCollapsed', c?'1':'0');
 }
 window.toggleCollapse = () => setCollapsed(!document.body.classList.contains('collapsed'));
-// Same button: collapses the rail on desktop, closes the drawer on tablet/phone.
 window.sidePanelButton = () => mqMobile.matches ? closeSidebar() : toggleCollapse();
 window.toggleSidebar = () => { const open=!$('sidebar').classList.contains('open'); $('sidebar').classList.toggle('open',open); $('sidebarOverlay').classList.toggle('active',open); $('menuBtn').setAttribute('aria-expanded',String(open)); if(open) $('sidebar').querySelector('.step:not(.locked)')?.focus(); };
 window.closeSidebar = () => { $('sidebar').classList.remove('open'); $('sidebarOverlay').classList.remove('active'); $('menuBtn').setAttribute('aria-expanded','false'); };
@@ -286,37 +356,58 @@ document.addEventListener('keydown', e => { if(e.key==='Escape') closeSidebar();
 (mqMobile.addEventListener ? mqMobile.addEventListener('change', closeSidebar) : mqMobile.addListener(closeSidebar));
 if(store.get('sentinel.sidebarCollapsed')==='1') setCollapsed(true);
 
+/* ── Data ── */
 const STEPS = [
-  ['Where Butterfly Stands','1,500 devices · production'],
+  ['Where Butterfly Stands',''],
   ['Two Board-Level Risks','Quantum window · manual response'],
-  ['Quantum-Safe the Whole Fleet','Proxy + Edge SDK'],
+  ['Onboard the First Devices','Proxy · device identity · enrol'],
+  ['Bulk-Onboard the Fleet','Inventory · validate · waves'],
   ['Crypto-Agility, Live','Rotate · switch algorithm'],
   ['Today: Manual Response','The daily queue'],
   ['SENTINEL Autonomous Response','OODA · policy tiers'],
   ['Value Worksheet','Assumptions you control'],
   ['Rollout & Board Ask','Three phases · three approvals'],
+  ['Evidence to the Regulator','Signed compliance pack'],
 ];
 const THREATS = [
-  'Most of the fleet on RSA/ECC key exchange',
+  'Entire fleet on RSA/ECC key exchange',
   'Algorithms locked into fielded devices',
   'Daily attacks contained by hand',
   'Audit evidence assembled manually',
 ];
 const ALGOS = {ml_kem_768:'ML-KEM-768', hybrid_x25519_mlkem768:'Hybrid X25519 + ML-KEM-768', hqc256:'HQC-256'};
+const ALGO_LABEL = {...ALGOS, rsa_2048:'RSA-2048'};
+
+const PRESETS = {
+  ephi:  {name:'ePHI Gateway', kind:'gateway', desc:'HIPAA-compliant encryption for patient health information flows', fw:['HIPAA','HITECH'], target:'hl7-fhir-server', port:2575, img:'medgw'},
+  dicom: {name:'Imaging DICOM Sidecar', kind:'sidecar', desc:'PQC wrap for DICOM medical imaging transfers', fw:['HIPAA','FDA 21 CFR Part 11'], target:'pacs-dicom', port:11112, img:'dicom'},
+  mesh:  {name:'Medical Device Mesh', kind:'transparent', desc:'Transparent crypto overlay for bedside device network', fw:['HIPAA'], target:'device-gateway', port:8443, img:'mesh'},
+};
+const FW_ALL = ['HIPAA','HITECH','FDA 21 CFR Part 11','FDA 510(k)','EU MDR','ISO 13485','ISO 27001','GDPR Art. 32','NIS2','NIST FIPS 203','SwissMedic'];
+const MODES = {kubernetes:'Kubernetes', compose:'Docker Compose', systemd:'Systemd', manual:'Manual'};
+const CRYPTO = {hybrid:'Hybrid (PQC + legacy fallback)', pqc:'PQC only'};
+const KEMS = {ml_kem_768:'ML-KEM-768 (recommended)', ml_kem_1024:'ML-KEM-1024', hybrid_x25519_mlkem768:'Hybrid X25519 + ML-KEM-768', hqc256:'HQC-256'};
+const ROT = {'24h':'24 hours','7d':'7 days','30d':'30 days','90d':'90 days'};
+const WSTEPS = ['Select Proxy Type','Configure Target','Security Policy','Review & Deploy'];
 
 const state = window.state = {
   screen:1, maxUnlocked:1, resolved:[false,false,false,false],
   fleet:20000, rolled:false, rolling:false,
   devices:[
-    {id:'iQ-0412',site:'Boston, US',algo:'ml_kem_768',pending:null,keyAge:'21d'},
-    {id:'iQ-0877',site:'London, UK',algo:'ml_kem_768',pending:null,keyAge:'34d'},
-    {id:'iQ-1188',site:'Toronto, CA',algo:'ml_kem_768',pending:null,keyAge:'12d'},
-    {id:'iQ-1342',site:'Sydney, AU',algo:'ml_kem_768',pending:null,keyAge:'48d'},
-    {id:'iQ-1497',site:'Frankfurt, DE',algo:'ml_kem_768',pending:null,keyAge:'5d'},
+    {id:'iQ-0412',site:'Boston, US',algo:'rsa_2048',pending:null,keyAge:'847d'},
+    {id:'iQ-0877',site:'London, UK',algo:'rsa_2048',pending:null,keyAge:'612d'},
+    {id:'iQ-1188',site:'Toronto, CA',algo:'rsa_2048',pending:null,keyAge:'391d'},
+    {id:'iQ-1342',site:'Sydney, AU',algo:'rsa_2048',pending:null,keyAge:'1102d'},
+    {id:'iQ-1497',site:'Frankfurt, DE',algo:'rsa_2048',pending:null,keyAge:'523d'},
   ],
   agilityDone:false, busy:false, log:[], flowN:0,
-  sentinelOn:false, approved:false,
+  sentinelOn:false, approved:false, rejected:false,
   inputs:{alerts:150, mins:15, share:60, cost:120000},
+  ob:{step:1, preset:'ephi', name:'ePHI Gateway', target:'hl7-fhir-server', addr:'10.0.1.100', uport:2575, lport:2575, ns:'butterfly-iq', mode:'kubernetes',
+      fw:['HIPAA','HITECH'], crypto:'hybrid', kem:'ml_kem_768', rot:'7d', mtls:true, generated:false, token:'', tab:'toml', conn:0, online:false},
+  dev:{method:'one', source:'read', serial:'', model:'', mfr:'', udi:'', fw:'', site:'', from:'', stage:0, enrolling:false, done:false, fp:''},
+  bulk:{source:null, file:'', report:null, err:'', dry:false, running:false, done:false, wave:0, onboarded:0, search:''},
+  ev:{reg:'fda', type:0, signed:false, stage:0, submitting:false, submitted:false, ref:'', sigs:{}},
 };
 
 const ALERTS = [
@@ -334,60 +425,70 @@ window.next = () => { state.maxUnlocked=Math.max(state.maxUnlocked,state.screen+
 function resolve(ix){ ix.forEach(i=>state.resolved[i]=true); renderSidebar(); }
 const fmt = n => Math.round(n).toLocaleString('en-US');
 const hex = n => { let s=''; for(let i=0;i<n;i++) s+='0123456789abcdef'[Math.floor(Math.random()*16)]; return s; };
+const b64u = n => { const c='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'; let s=''; for(let i=0;i<n;i++) s+=c[Math.floor(Math.random()*64)]; return s; };
+async function copyText(text, btn){
+  try{ await navigator.clipboard.writeText(text); if(btn){ const o=btn.textContent; btn.textContent='Copied'; setTimeout(()=>btn.textContent=o,1200); } }
+  catch(e){ if(btn){ btn.textContent='Select & copy'; } }
+}
 
+function fleetLine(){
+  const b=state.bulk;
+  if(b.done && b.report) return `${fmt(b.report.ok.length)} of ${fmt(b.report.total)} devices on PQC`;
+  if(state.dev.done) return `1 of ${fmt(state.fleet)} devices on PQC · ${state.dev.serial}`;
+  if(state.ob.online) return `First proxy online · 0 devices yet`;
+  return `0 of ${fmt(state.fleet)} devices on PQC`;
+}
 function renderSidebar(){
+  $('ctxFleet').textContent = fleetLine();
   $('steps').innerHTML = STEPS.map((s,i)=>{ const n=i+1; const c=['step'];
     if(n===state.screen) c.push('active'); else if(n<state.screen) c.push('done'); const locked=n>state.maxUnlocked; if(locked) c.push('locked');
-    return `<button type="button" class="${c.join(' ')}" onclick="goTo(${n})" title="${s[0]}" ${locked?'aria-disabled="true"':''} ${n===state.screen?'aria-current="step"':''}><span class="step-num">${n<state.screen?'✓':n}</span><span class="step-label">${s[0]}</span></button>`; }).join('');
+    return `<button type="button" class="${c.join(' ')}" onclick="goTo(${n})" title="${locked?`Finish step ${state.maxUnlocked} first`:s[0]}" ${locked?'aria-disabled="true"':''} ${n===state.screen?'aria-current="step"':''}><span class="step-num">${n<state.screen?'✓':n}</span><span class="step-label">${s[0]}</span></button>`; }).join('');
   $('threatList').innerHTML = THREATS.map((t,i)=>`<div class="threat-row ${state.resolved[i]?'resolved':''}"><span class="threat-dot"></span>${t}</div>`).join('');
   const all = state.resolved.every(Boolean);
   $('threatBox').classList.toggle('clear',all);
   $('threatTitle').textContent = all ? '✓ All exposures addressed' : '⚠ Open exposures';
 }
-
 function dotGrid(){
-  const N=400, prot=Math.max(1,Math.round(N*Math.min(1,1500/state.fleet)));
-  let h=''; for(let i=0;i<N;i++){ const safe=state.rolled||i<prot; h+=`<div class="dot ${safe?'safe':''}" id="d${i}"></div>`; }
+  let h=''; for(let i=0;i<400;i++) h+=`<div class="dot ${state.rolled?'safe':''}" id="d${i}"></div>`;
   return `<div class="dots" id="dots" role="img" aria-label="Fleet coverage grid">${h}</div>`;
 }
 
-/* 1 */
+/* 1 ─ Where Butterfly stands */
 function s1(){
-  const pct=Math.min(100,1500/state.fleet*100);
   return `<h1 class="screen-title">Where Butterfly Stands</h1>
-  <p class="screen-sub"> None of the devices run post-quantum encryption in production — no firmware change. The question for the board is not whether it works. It’s how fast you want to move.</p>
+  <p class="screen-sub">Not one of Butterfly’s ${fmt(state.fleet)} iQ probes uses post-quantum key exchange today. Every session — imaging, PHI, device credentials — is protected by RSA/ECC that can be recorded now and broken later. The fix needs no firmware change and no recall.</p>
   <div class="grid-2">
     <div class="card">
       <div class="eyebrow">Fleet coverage today</div>
       <div class="input-row">
         <label for="fleetIn" style="font-size:14px;color:var(--body)">Global fleet size</label>
-        <input id="fleetIn" class="num" type="number" inputmode="numeric" min="1500" step="500" value="${state.fleet}" onchange="state.fleet=Math.max(1500,+this.value||1500);render()">
+        <input id="fleetIn" class="num" type="number" inputmode="numeric" min="1" step="500" value="${state.fleet}" onchange="state.fleet=Math.max(1,+this.value||1);render()">
         <span class="pill amber">assumption — enter Butterfly’s figure</span>
       </div>
       ${dotGrid()}
-      <div class="legend"><span><i class="sw" style="background:var(--emerald)"></i>Post-quantum (1,500)</span><span><i class="sw" style="background:rgba(248,113,113,.55)"></i>RSA/ECC key exchange (${fmt(state.fleet-1500)})</span></div>
+      <div class="legend"><span><i class="sw" style="background:var(--emerald)"></i>Post-quantum (0)</span><span><i class="sw" style="background:rgba(248,113,113,.55)"></i>RSA/ECC key exchange (${fmt(state.fleet)})</span></div>
     </div>
     <div style="display:flex;flex-direction:column;gap:16px">
       <div class="card">
-        <div class="eyebrow">Proven at Butterfly — production</div>
-        <div class="kv-row"><span class="kv-key">Devices on ML-KEM-768</span><span class="kv-val good">1,500</span></div>
-        <div class="kv-row"><span class="kv-key">Share of fleet</span><span class="kv-val warn">${pct.toFixed(1)}%</span></div>
-        <div class="kv-row"><span class="kv-key">Firmware changes required</span><span class="kv-val good">0</span></div>
-        <div class="kv-row"><span class="kv-key">Remote key rotation</span><span class="kv-val good">Live</span></div>
-        <div class="kv-row"><span class="kv-key">Remote algorithm switch</span><span class="kv-val good">Live · since 7 Dec 2026</span></div>
-        <div class="kv-row"><span class="kv-key">Device heartbeat</span><span class="kv-val good">Every 30 s</span></div>
-        <div class="kv-row"><span class="kv-key">Operations signed</span><span class="kv-val good">ML-DSA-65</span></div>
+        <div class="eyebrow">Butterfly fleet — current state</div>
+        <div class="kv-row"><span class="kv-key">Devices on ML-KEM-768</span><span class="kv-val bad">0</span></div>
+        <div class="kv-row"><span class="kv-key">Share of fleet protected</span><span class="kv-val bad">0%</span></div>
+        <div class="kv-row"><span class="kv-key">Key exchange in use</span><span class="kv-val bad">RSA / ECC</span></div>
+        <div class="kv-row"><span class="kv-key">Remote key rotation</span><span class="kv-val warn">Not available</span></div>
+        <div class="kv-row"><span class="kv-key">Remote algorithm switch</span><span class="kv-val warn">Not available</span></div>
+        <div class="kv-row"><span class="kv-key">Signed audit evidence</span><span class="kv-val warn">None — assembled by hand</span></div>
+        <div class="kv-row"><span class="kv-key">Firmware changes needed to fix</span><span class="kv-val good">0</span></div>
       </div>
-      <div class="callout" style="margin:0"><strong>This is not a pilot to evaluate.</strong> It’s a working deployment to scale — on the same engine, the same keys and the same audit trail.</div>
+      <div class="callout" style="margin:0"><strong>Starting from zero is normal.</strong> The engine, keys and audit trail are production-ready; the first devices can be protected in the next step — without touching certified firmware.</div>
     </div>
   </div>
   <div class="row-actions"><button class="btn btn-primary" onclick="next()">See the two board-level risks →</button></div>`;
 }
 
-/* 2 */
+/* 2 ─ Risks */
 function s2(){
   return `<h1 class="screen-title">Two Board-Level Risks</h1>
-  <p class="screen-sub">1,500 devices are protected. Two exposures remain — and both grow every day the fleet stays as it is.</p>
+  <p class="screen-sub">Zero devices are protected by post-quantum cryptography. Both exposures apply to the full fleet of ${fmt(state.fleet)} iQ probes — and both grow every day the rollout is delayed.</p>
   <div class="grid-2">
     <div class="card">
       <div class="eyebrow">Risk 1 — The quantum window</div>
@@ -404,72 +505,511 @@ function s2(){
       <div class="callout red" style="margin-bottom:0"><strong>The cost:</strong> slower containment, analyst fatigue and inconsistent evidence. Every hour of manual work is an hour the attacker keeps.</div>
     </div>
   </div>
-  <div class="callout amber"><strong>Why both, together:</strong> scaling the fleet without fixing both multiplies the exposure. Fixing both turns security into a selling point in hospital and government tenders.</div>
-  <div class="row-actions"><button class="btn btn-primary" onclick="next()">Fix risk 1: protect the whole fleet →</button></div>`;
+  <div class="callout blue"><strong>Why both, together:</strong> scaling the fleet without fixing both multiplies the exposure. Fixing both turns security into a selling point in hospital and government tenders.</div>
+  <div class="row-actions"><button class="btn btn-primary" onclick="next()">Fix risk 1: onboard the first devices →</button></div>`;
 }
 
-/* 3 */
-function s3(){
-  return `<h1 class="screen-title">Quantum-Safe the Whole Fleet</h1>
-  <p class="screen-sub">Installed devices get post-quantum protection from a ~2 MB transparent proxy — no firmware change, no re-certification. Next-generation devices get the 361 KB Edge SDK built into firmware.</p>
-  <div class="grid-2">
-    <div class="card">
-      <div class="eyebrow">Phased rollout simulation</div>
-      ${dotGrid()}
-      <div class="progress-track"><div class="progress-fill" id="rollBar" style="width:${state.rolled?100:Math.min(100,1500/state.fleet*100)}%"></div></div>
-      <div style="display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--body)"><span id="rollLabel" aria-live="polite">${state.rolled?'Full installed base on ML-KEM-768':'Today: 1,500 devices'}</span><span class="mono" id="rollPct">${state.rolled?'100%':(1500/state.fleet*100).toFixed(1)+'%'}</span></div>
-      <div class="row-actions" style="margin-top:16px"><button class="btn btn-primary" id="rollBtn" onclick="runRollout()" ${state.rolled||state.rolling?'disabled':''}>${state.rolled?'✓ Rollout complete':'▶ Run phased rollout'}</button></div>
+/* 3 ─ Onboard: Deploy PQC Proxy wizard */
+function wizErrors(){
+  const o=state.ob, e={};
+  if(!o.name.trim()) e.name='Give the proxy a name.';
+  if(!o.target.trim()) e.target='Enter the service this proxy protects.';
+  const a=o.addr.trim();
+  const ip=/^(25[0-5]|2[0-4]\d|1?\d?\d)(\.(25[0-5]|2[0-4]\d|1?\d?\d)){3}$/, host=/^(?=.{1,253}$)[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
+  if(!a) e.addr='Enter the upstream IP or hostname.'; else if(!ip.test(a) && !host.test(a)) e.addr='Use an IPv4 address or a hostname.';
+  const port=v=>Number.isInteger(+v)&&+v>=1&&+v<=65535;
+  if(!port(o.uport)) e.uport='Port must be 1–65535.';
+  if(!port(o.lport)) e.lport='Port must be 1–65535.';
+  if(o.mode==='kubernetes' && !/^[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?$/.test(o.ns)) e.ns='Kubernetes namespace: lowercase letters, digits and “-”, max 63.';
+  return e;
+}
+window.obPick = k => { const o=state.ob, p=PRESETS[k]; o.preset=k; o.name=p.name; o.target=p.target; o.uport=p.port; o.lport=p.port; o.fw=[...p.fw]; paintWiz(); };
+window.obSet = (k,v) => { state.ob[k]=v; if(state.ob.step===2) paintWizNav(); };
+window.obStep = n => { if(n===3 && Object.keys(wizErrors()).length) return; state.ob.step=n; paintWiz(); $('wiz')?.scrollIntoView({block:'nearest'}); };
+window.obFw = (f,on) => { const o=state.ob; o.fw = on ? [...new Set([...o.fw,f])] : o.fw.filter(x=>x!==f); paintWiz(); };
+window.obTab = t => { state.ob.tab=t; paintWiz(); };
+function paintWizNav(){
+  const e=wizErrors();
+  ['name','target','addr','uport','lport','ns'].forEach(k=>{ const el=$('e-'+k), inp=$('f-'+k); if(el) el.textContent=e[k]||''; if(inp) inp.classList.toggle('bad',!!e[k]); });
+  if($('wNext2')) $('wNext2').disabled = Object.keys(e).length>0;
+  if($('nsWrap')) $('nsWrap').style.opacity = state.ob.mode==='kubernetes' ? 1 : .5;
+}
+function stepper(){
+  const o=state.ob, cur=o.generated?5:o.step;
+  return `<div class="stepper">${WSTEPS.map((l,i)=>`${i?'<span class="chev">›</span>':''}<span class="s ${i+1===cur?'on':i+1<cur?'done':''}">${i+1<cur?'✓':i+1}</span>`).join('')}<span class="lbl">${o.generated?'Deployed':WSTEPS[o.step-1]}</span></div>`;
+}
+function policyLines(){
+  const o=state.ob, f=o.fw, L=[];
+  L.push(`Key exchange: ${KEMS[o.kem].replace(' (recommended)','')} · ${o.crypto==='hybrid'?'hybrid with legacy fallback for peers without PQC':'PQC only — legacy peers refused'}`);
+  L.push(`Mutual TLS: ${o.mtls?'required':'optional'} · rekey every ${ROT[o.rot]}`);
+  if(f.length) L.push('Audit log: on, every record signed with ML-DSA-65');
+  if(f.includes('FDA 21 CFR Part 11')) L.push('Tamper-evident electronic records (Part 11)');
+  if(f.some(x=>x.startsWith('GDPR')||x==='NIS2')) L.push('Incident-notification hook enabled (GDPR / NIS2)');
+  return L;
+}
+function art(kind){
+  const o=state.ob, p=PRESETS[o.preset], img=`agenticvaults/pqc-proxy:${p.img}-latest`, slug=o.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'pqc-proxy';
+  const fwList=o.fw.map(f=>`"${f}"`).join(', ');
+  if(kind==='toml') return `mode = "${p.kind}"
+
+[listen]
+address = "0.0.0.0"
+port = ${o.lport}
+max_connections = 16384
+transparent = ${p.kind==='transparent'}
+
+[upstream]
+address = "${o.addr}"
+port = ${o.uport}
+connect_timeout_ms = 10000
+idle_timeout_ms = 60000
+
+[crypto]
+kem = "${o.kem}"
+mode = "${o.crypto}"
+signature = "ml_dsa_65"
+mtls_required = ${o.mtls}
+rotate_keys_every = "${o.rot}"
+
+[framing]
+enabled = true
+rekey_after_bytes = 1073741824
+
+[audit]
+enabled = ${o.fw.length>0}
+sign_records = "ml_dsa_65"
+
+[compliance]
+frameworks = [${fwList}]
+
+[telemetry]
+heartbeat_interval_s = 30`;
+  if(kind==='k8s') return `apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ${slug}
+  namespace: ${o.ns}
+  labels: { app: ${slug}, agenticvaults.io/mode: ${p.kind} }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: ${slug} } }
+  template:
+    metadata: { labels: { app: ${slug} } }
+    spec:
+      containers:
+        - name: pqc-proxy
+          image: ${img}
+          ports: [{ containerPort: ${o.lport} }]
+          env:
+            - name: PQC_PROVISIONING_TOKEN
+              valueFrom: { secretKeyRef: { name: ${slug}-token, key: token } }
+          volumeMounts: [{ name: config, mountPath: /etc/pqc-proxy }]
+      volumes:
+        - name: config
+          configMap: { name: ${slug}-config }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: ${slug}, namespace: ${o.ns} }
+spec:
+  selector: { app: ${slug} }
+  ports: [{ port: ${o.lport}, targetPort: ${o.lport} }]`;
+  if(kind==='docker') return `services:
+  ${slug}:
+    image: ${img}
+    restart: unless-stopped
+    ports: ["${o.lport}:${o.lport}"]
+    environment:
+      PQC_PROVISIONING_TOKEN: \${PQC_PROVISIONING_TOKEN}
+    volumes:
+      - ./proxy.toml:/etc/pqc-proxy/proxy.toml:ro`;
+  if(kind==='helm') return `image:
+  repository: agenticvaults/pqc-proxy
+  tag: ${p.img}-latest
+replicaCount: 2
+proxy:
+  mode: ${p.kind}
+  listenPort: ${o.lport}
+  upstream: { address: "${o.addr}", port: ${o.uport} }
+crypto:
+  kem: ${o.kem}
+  mode: ${o.crypto}
+  mtlsRequired: ${o.mtls}
+  rotateKeysEvery: ${o.rot}
+compliance:
+  frameworks: [${fwList}]
+provisioningToken:
+  existingSecret: ${slug}-token`;
+  const cmds = {
+    kubernetes:`kubectl create namespace ${o.ns}
+kubectl -n ${o.ns} create secret generic ${slug}-token --from-literal=token=<provisioning-token>
+kubectl -n ${o.ns} create configmap ${slug}-config --from-file=proxy.toml
+kubectl apply -f ${slug}.yaml`,
+    compose:`export PQC_PROVISIONING_TOKEN=<provisioning-token>
+docker compose up -d`,
+    systemd:`sudo install -m 0644 proxy.toml /etc/pqc-proxy/proxy.toml
+echo "PQC_PROVISIONING_TOKEN=<provisioning-token>" | sudo tee /etc/pqc-proxy/env
+sudo systemctl enable --now pqc-proxy`,
+    manual:`PQC_PROVISIONING_TOKEN=<provisioning-token> pqc-proxy --config ./proxy.toml`,
+  };
+  return `# ${MODES[o.mode]} — selected in step 2\n${cmds[o.mode]}`;
+}
+const TABS = [['toml','Config TOML'],['k8s','Kubernetes'],['docker','Docker'],['helm','Helm'],['install','Install']];
+const CONN = ['Token consumed','Key exchange (ML-KEM)','First heartbeat','Health check passing'];
+function wizBody(){
+  const o=state.ob, p=PRESETS[o.preset];
+  if(o.generated){
+    return `<div class="wbanner green"><span>✓</span><div><strong>Deployment artifacts generated</strong><div style="color:var(--body);font-size:13px">Image: <span class="mono">agenticvaults/pqc-proxy:${p.img}-latest</span></div></div></div>
+    <div class="token"><div><div class="tk-l">Provisioning token (shown once)</div><code>${o.token}</code></div><button class="btn btn-ghost btn-sm" onclick="copyText('${o.token}',this)">Copy</button></div>
+    <div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button role="tab" aria-selected="${o.tab===k}" class="${o.tab===k?'on':''}" onclick="obTab('${k}')">${l}</button>`).join('')}</div>
+    <div class="codebox"><button class="btn btn-ghost btn-sm cp" onclick="copyText(document.getElementById('code').textContent,this)">Copy</button><pre id="code">${esc(art(o.tab==='install'?'install':o.tab))}</pre></div>
+    <div style="margin-top:14px"><span class="hint">Enforced:</span> <span class="chips" style="display:inline-flex;margin-top:6px">${o.fw.map(f=>`<span class="chip">⛨ ${esc(f)}</span>`).join('')}</span></div>
+    <div class="card" style="margin-top:16px;padding:16px">
+      <div style="display:flex;align-items:center;gap:10px;font-weight:600">${o.online?'<span class="good">✓ Proxy online</span>':'<span class="spinner light"></span> Waiting for proxy connection…'}</div>
+      <div class="conn" id="conn">${CONN.map((c,i)=>`<div class="${o.conn>i?'ok':''}"><i></i>${c}</div>`).join('')}</div>
     </div>
-    <div style="display:flex;flex-direction:column;gap:14px">
-      <div class="tier" style="border-color:var(--gold-line)"><h4 class="warn">Transparent PQC proxy — installed base</h4><p>Sidecar or gateway. Re-wraps device traffic in ML-KEM key exchange. Devices already in hospitals keep their certified firmware.</p></div>
-      <div class="tier" style="border-color:var(--blue-line)"><h4 class="bluec">Edge SDK — next-generation devices</h4><p>361 KB static library · ML-KEM-768 key exchange in 61 µs on ARM Cortex-A76 · 72-hour offline key cache.</p></div>
-      <div class="tier" style="border-color:var(--emerald-line)"><h4 class="good">Sovereign PQC engine — pure Rust</h4><p>ML-KEM-768 (FIPS 203) · ML-DSA-65 (FIPS 204) · SLH-DSA-128s (FIPS 205) · HQC-256 (NIST-selected, 2025) · AES-256-GCM. No external crypto dependencies.</p></div>
-      <div class="tier" style="border-color:var(--purple-line)"><h4 class="purp">Sovereign KMS — Butterfly’s custody</h4><p>One master key created at onboarding, split 3-of-5 with Shamir secret sharing. Independent keys derived for each capability.</p></div>
-      <div id="rollDone">${state.rolled?'<div class="banner-done">✓ Exposure closed going forward: new sessions across the fleet use post-quantum key exchange.</div>':''}</div>
+    ${o.online?`<div class="banner-done fade-in">✓ ${esc(o.name)} is protecting traffic to ${esc(o.target)} with ${ALGO_LABEL[o.kem]||KEMS[o.kem]} — no firmware touched. Next: onboard devices through it.</div>`:''}`;
+  }
+  if(o.step===1) return `<div style="font-weight:600;margin-bottom:12px">Choose a proxy type for healthcare</div>
+    ${Object.entries(PRESETS).map(([k,v])=>`<button type="button" class="choice ${o.preset===k?'sel':''}" onclick="obPick('${k}')" aria-pressed="${o.preset===k}">
+      <div class="c-top"><span class="c-name">${v.name}</span><span class="c-kind">${v.kind}</span></div>
+      <div class="c-desc">${v.desc}</div><div class="chips">${v.fw.map(f=>`<span class="chip">⛨ ${f}</span>`).join('')}</div></button>`).join('')}
+    <div class="wnav"><span></span><button class="btn btn-primary" onclick="obStep(2)">Next ›</button></div>`;
+  if(o.step===2) return `<div class="wbanner gold"><span>✦</span><div>Verify your upstream address matches where your service is actually running. For ${p.name}, the default is <code>${p.target}</code> on port ${p.port}.</div></div>
+    <div class="fgrid c2">
+      <div class="field"><label for="f-name">Proxy name</label><input id="f-name" value="${esc(o.name)}" oninput="obSet('name',this.value)"><div class="ferr" id="e-name"></div></div>
+      <div class="field"><label for="f-target">Target service</label><input id="f-target" value="${esc(o.target)}" oninput="obSet('target',this.value)"><div class="ferr" id="e-target"></div></div>
+    </div>
+    <div class="fgrid c3">
+      <div class="field"><label for="f-addr">Upstream address</label><input id="f-addr" value="${esc(o.addr)}" autocapitalize="off" spellcheck="false" oninput="obSet('addr',this.value)"><div class="ferr" id="e-addr"></div></div>
+      <div class="field"><label for="f-uport">Upstream port</label><input id="f-uport" inputmode="numeric" value="${esc(o.uport)}" oninput="obSet('uport',this.value)"><div class="ferr" id="e-uport"></div></div>
+      <div class="field"><label for="f-lport">Listen port</label><input id="f-lport" inputmode="numeric" value="${esc(o.lport)}" oninput="obSet('lport',this.value)"><div class="ferr" id="e-lport"></div></div>
+    </div>
+    <div class="fgrid c2">
+      <div class="field" id="nsWrap"><label for="f-ns">Namespace</label><input id="f-ns" value="${esc(o.ns)}" autocapitalize="off" spellcheck="false" oninput="obSet('ns',this.value)"><div class="ferr" id="e-ns"></div></div>
+      <div class="field"><label for="f-mode">Deployment mode</label><select id="f-mode" onchange="obSet('mode',this.value)">${Object.entries(MODES).map(([k,v])=>`<option value="${k}" ${o.mode===k?'selected':''}>${v}</option>`).join('')}</select></div>
+    </div>
+    <div class="wnav"><button class="btn btn-ghost" onclick="obStep(1)">‹ Back</button><button class="btn btn-primary" id="wNext2" onclick="obStep(3)">Next ›</button></div>`;
+  if(o.step===3) return `<div class="wbanner blue"><span>⛨</span><div>Security policy is derived from the compliance frameworks below. They drive cipher selection, mTLS enforcement, audit logging and rekey frequency in the generated config.</div></div>
+    <div style="font-weight:600;margin-bottom:8px">Compliance frameworks (auto-selected from vertical + preset)</div>
+    <div class="chips" style="margin-bottom:10px">${o.fw.length?o.fw.map(f=>`<span class="chip">⛨ ${esc(f)}<button aria-label="Remove ${esc(f)}" onclick="obFw('${esc(f)}',false)">×</button></span>`).join(''):'<span class="hint">None selected — add at least one.</span>'}</div>
+    <div class="hint" style="margin-bottom:6px">Available for healthcare:</div>
+    <div class="chips" style="margin-bottom:18px">${FW_ALL.filter(f=>!o.fw.includes(f)).map(f=>`<button type="button" class="chip add" onclick="obFw('${f}',true)">+ ${f}</button>`).join('')}</div>
+    <div class="fgrid c2">
+      <div class="field"><label for="f-crypto">Crypto mode</label><select id="f-crypto" onchange="state.ob.crypto=this.value;paintWiz()">${Object.entries(CRYPTO).map(([k,v])=>`<option value="${k}" ${o.crypto===k?'selected':''}>${v}</option>`).join('')}</select></div>
+      <div class="field"><label for="f-kem">Key algorithm</label><select id="f-kem" onchange="state.ob.kem=this.value;paintWiz()">${Object.entries(KEMS).map(([k,v])=>`<option value="${k}" ${o.kem===k?'selected':''}>${v}</option>`).join('')}</select></div>
+      <div class="field"><label for="f-rot">Key rotation interval</label><select id="f-rot" onchange="state.ob.rot=this.value;paintWiz()">${Object.entries(ROT).map(([k,v])=>`<option value="${k}" ${o.rot===k?'selected':''}>${v}</option>`).join('')}</select></div>
+      <div class="field" style="display:flex;align-items:flex-end"><label class="check"><input type="checkbox" ${o.mtls?'checked':''} onchange="state.ob.mtls=this.checked;paintWiz()"> Mutual TLS required</label></div>
+    </div>
+    <div class="card" style="padding:14px 16px;background:var(--surface2)"><div class="eyebrow" style="margin-bottom:6px">Resulting policy</div>${policyLines().map(l=>`<div style="font-size:13.5px;color:var(--body);padding:2px 0">• ${esc(l)}</div>`).join('')}</div>
+    <div class="wnav"><button class="btn btn-ghost" onclick="obStep(2)">‹ Back</button><button class="btn btn-primary" onclick="obStep(4)" ${o.fw.length?'':'disabled'}>Next ›</button></div>`;
+  return `<div class="card review" style="background:var(--surface2);padding:8px 18px">
+      ${[['Preset',p.name],['Proxy name',o.name],['Mode',p.kind],['Target',`${o.target} (${o.mode==='kubernetes'?o.ns:MODES[o.mode]})`],['Upstream',`${o.addr}:${o.uport}`],['Listen port',o.lport],['Crypto',`${ALGO_LABEL[o.kem]||KEMS[o.kem]} / ${o.crypto}`],['mTLS',o.mtls?'Required':'Optional'],['Key rotation',ROT[o.rot]]]
+        .map(([k,v])=>`<div class="kv-row"><span class="kv-key">${k}</span><span class="kv-val">${esc(v)}</span></div>`).join('')}
+      <div class="kv-row" style="align-items:flex-start"><span class="kv-key">Compliance</span><span class="chips" style="justify-content:flex-end">${o.fw.map(f=>`<span class="chip">${esc(f)}</span>`).join('')}</span></div>
+    </div>
+    <div class="wbanner blue" style="margin-top:14px"><span>✦</span><div>“Generate artifacts” creates the proxy record and the TOML config, Kubernetes manifests, Docker Compose file and Helm values with these compliance settings built in.</div></div>
+    <div class="wnav"><button class="btn btn-ghost" onclick="obStep(3)">‹ Back</button><button class="btn btn-primary" onclick="obGenerate()">⛁ Generate artifacts</button></div>`;
+}
+function wizHTML(){
+  return `<div class="wiz-head"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><h3>Deploy PQC Proxy</h3></div>
+  <div class="wiz-sub">Healthcare — generates deployment artifacts with compliance enforcement</div>
+  ${stepper()}<div class="fade-in">${wizBody()}</div>`;
+}
+window.paintWiz = paintWiz;
+function paintWiz(){ const w=$('wiz'); if(!w) return; w.innerHTML=wizHTML(); if(state.ob.step===2&&!state.ob.generated) paintWizNav(); }
+window.obGenerate = () => {
+  const o=state.ob; if(o.generated) return;
+  o.generated=true; o.token='prov_'+b64u(43); o.tab='toml'; paintWiz();
+  CONN.forEach((c,i)=>setTimeout(()=>{
+    o.conn=i+1; if(i===CONN.length-1){ o.online=true; renderSidebar(); }
+    if(state.screen===3){ paintWiz(); if(o.online){ paintDev(); updN3(); } }
+  },900*(i+1)+400));
+};
+function s3(){
+  return `<h1 class="screen-title">Onboard the First Devices</h1>
+  <p class="screen-sub">Two parts. First deploy the proxy that will carry the traffic; then onboard a probe through it — identified by serial, model and UDI, with its keys generated on the device. The probes keep their certified firmware.</p>
+  <div class="card" id="wiz">${wizHTML()}</div>
+  <div class="card" id="devCard" style="margin-top:18px;${state.ob.online?'':'opacity:.55'}">${devCardHTML()}</div>
+  <p class="note">Demo in the browser: artifacts are generated from your inputs; token, discovery, attestation and connection are simulated and the device values are samples. Nothing is deployed or sent.</p>
+  <div class="row-actions"><button class="btn btn-primary" onclick="next()" ${step3Ready()?'':'disabled'} id="n3">${state.dev.method==='bulk'?'Bulk-onboard the fleet →':'Now the whole fleet →'}</button><span class="hint" id="h3">${hint3()}</span></div>`;
+}
+
+/* 3b ─ device onboarding */
+/* ── Device identity (shared by one-device and bulk onboarding) ── */
+const MODELS_OK = ['Butterfly iQ','Butterfly iQ+','Butterfly iQ3'];
+const MIN_SDK_FW = [3,0];           // firmware needed to embed the Edge SDK later; older devices stay on the proxy
+const fwOld = v => { const m=String(v||'').match(/(\d+)\.(\d+)/); if(!m) return false; return (+m[1]<MIN_SDK_FW[0]) || (+m[1]===MIN_SDK_FW[0] && +m[2]<MIN_SDK_FW[1]); };
+/* GS1 check digit for a 14-digit UDI-DI (GTIN-14) */
+function gs1Check(d13){ let s=0; for(let i=0;i<13;i++){ s += (+d13[12-i]) * (i%2===0?3:1); } return (10 - s%10) % 10; }
+const udiValid = u => /^\d{14}$/.test(u) && gs1Check(u.slice(0,13))===+u[13];
+const mkUdi = base13 => base13 + gs1Check(base13);
+const SAMPLE_UDI = { 'Butterfly iQ':mkUdi('0085000000101'), 'Butterfly iQ+':mkUdi('0085000000102'), 'Butterfly iQ3':mkUdi('0085000000103') };
+const SITES = ['Boston, US','London, UK','Toronto, CA','Sydney, AU','Frankfurt, DE','Singapore, SG','São Paulo, BR','Tokyo, JP'];
+const fingerprint = () => hex(64).match(/.{4}/g).slice(0,8).join(':');
+
+/* Devices the deployed proxy has seen on the wire (sample) */
+function seenDevices(){
+  const src = state.ob.preset==='dicom' ? 'DICOM header' : state.ob.preset==='mesh' ? 'Device network discovery' : 'Device inventory';
+  return [
+    {serial:'BN3-2207415', model:'Butterfly iQ3', mfr:'Butterfly Network, Inc.', udi:SAMPLE_UDI['Butterfly iQ3'], fw:'3.4.1', site:'Boston, US', src},
+    {serial:'BN3-2208833', model:'Butterfly iQ3', mfr:'Butterfly Network, Inc.', udi:SAMPLE_UDI['Butterfly iQ3'], fw:'3.4.1', site:'Boston, US', src},
+    {serial:'BNP-1902216', model:'Butterfly iQ+', mfr:'Butterfly Network, Inc.', udi:SAMPLE_UDI['Butterfly iQ+'], fw:'2.9.0', site:'Boston, US', src},
+  ];
+}
+const DEV_FIELDS = [['serial','Serial number',true],['model','Model',true],['mfr','Manufacturer',true],['udi','UDI-DI (GS1, 14 digits)',false],['fw','Firmware version',false],['site','Site',false]];
+const ENROL = ['Device generates its key pair on-device','Public key + CSR received — no private key leaves the device','Hardware attestation verified (secure element)','Device certificate issued · signed ML-DSA-65','ML-KEM-768 session established through the proxy','First heartbeat · device protected'];
+function devErrors(){
+  const d=state.dev, e={};
+  if(!d.serial.trim()) e.serial='Serial number is required — it ties keys and evidence to this probe.';
+  if(!d.model.trim()) e.model='Model is required.'; else if(!MODELS_OK.includes(d.model.trim())) e.model=`Unknown model — expected ${MODELS_OK.join(', ')}.`;
+  if(!d.mfr.trim()) e.mfr='Manufacturer is required.';
+  if(d.udi.trim() && !udiValid(d.udi.trim())) e.udi='Not a valid GS1 UDI-DI (14 digits, check digit must match).';
+  return e;
+}
+window.devMethod = m => { state.dev.method=m; if(m==='bulk'){ state.maxUnlocked=Math.max(state.maxUnlocked,4); renderSidebar(); } paintDev(); updN3(); };
+window.devSource = s => { state.dev.source=s; paintDev(); };
+window.devPick = i => { const r=seenDevices()[i]; Object.assign(state.dev,{serial:r.serial,model:r.model,mfr:r.mfr,udi:r.udi,fw:r.fw,site:r.site,from:r.src}); state.dev.source='manual'; paintDev(); };
+window.devSet = (k,v) => { state.dev[k]=v; state.dev.from=''; paintDevNav(); };
+function paintDevNav(){
+  const e=devErrors();
+  DEV_FIELDS.forEach(([k])=>{ const el=$('de-'+k), inp=$('df-'+k); if(el) el.textContent=e[k]||''; if(inp) inp.classList.toggle('bad',!!e[k]); });
+  if($('devEnrol')) $('devEnrol').disabled = Object.keys(e).length>0;
+}
+window.devEnrol = () => {
+  const d=state.dev; if(Object.keys(devErrors()).length || d.stage) return;
+  d.fp=fingerprint(); d.stage=0; d.enrolling=true; paintDev();
+  ENROL.forEach((s,i)=>setTimeout(()=>{
+    d.stage=i+1;
+    if(i===ENROL.length-1){ d.enrolling=false; d.done=true; renderSidebar(); }
+    if(state.screen===3){ paintDev(); updN3(); }
+  },700*(i+1)));
+};
+function devRecord(){
+  const d=state.dev;
+  return `<div class="card fade-in" style="background:var(--surface2);padding:16px 18px;margin-top:14px">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px"><div style="font-weight:600">Device record</div><span class="pill green">Protected · ML-KEM-768</span></div>
+    ${[['Serial number',d.serial],['Model',d.model],['Manufacturer',d.mfr],['UDI-DI',d.udi||'—'],['Firmware',d.fw||'—'],['Site',d.site||'—'],['Protected by',state.ob.name],['Public key fingerprint',d.fp+'…']]
+      .map(([k,v])=>`<div class="kv-row"><span class="kv-key">${k}</span><span class="kv-val" style="overflow-wrap:anywhere">${esc(v)}</span></div>`).join('')}
+    ${fwOld(d.fw)?`<div class="callout" style="margin:10px 0 0">Firmware ${esc(d.fw)} is below ${MIN_SDK_FW.join('.')} — protected through the proxy now; Edge SDK when the device is next updated.</div>`:''}
+  </div>`;
+}
+function devBody(){
+  const d=state.dev, o=state.ob;
+  if(!o.online) return `<div class="hint">Deploy the proxy above first — devices are onboarded through it.</div>`;
+  const methods = `<div class="grid-2" style="gap:12px;margin-bottom:16px">
+    <button type="button" class="choice ${d.method==='one'?'sel':''}" style="margin:0" onclick="devMethod('one')" aria-pressed="${d.method==='one'}"><div class="c-top"><span class="c-name">One device</span><span class="c-kind">individual</span></div><div class="c-desc" style="margin-bottom:0">Onboard a single probe and see exactly what is collected and issued.</div></button>
+    <button type="button" class="choice ${d.method==='bulk'?'sel':''}" style="margin:0" onclick="devMethod('bulk')" aria-pressed="${d.method==='bulk'}"><div class="c-top"><span class="c-name">Bulk — whole fleet</span><span class="c-kind">CSV · inventory</span></div><div class="c-desc" style="margin-bottom:0">Import Butterfly’s asset inventory, validate it and onboard in waves.</div></button>
+  </div>`;
+  if(d.method==='bulk') return methods + `<div class="wbanner blue"><span>→</span><div>Bulk onboarding runs on the next step against the full inventory of ${fmt(state.fleet)} probes. <button class="btn btn-primary btn-sm" style="margin-left:8px" onclick="next()">Open bulk onboarding →</button></div></div>`;
+  if(d.done) return methods + `<div class="banner-done" style="margin-top:0">✓ ${esc(d.serial)} is onboarded and protected — identified by serial, model and UDI; no secret left the device.</div>${devRecord()}`;
+  if(d.enrolling || d.stage) return methods + `<div class="card" style="padding:16px;background:var(--surface2)"><div style="font-weight:600;margin-bottom:8px">Enrolling ${esc(d.serial)}…</div><div class="timeline">${ENROL.map((s,i)=>`<div class="${d.stage>i?'ok':''}"><i></i>${s}</div>`).join('')}</div></div>`;
+  const src = `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+      <button class="btn btn-sm ${d.source==='read'?'btn-primary':'btn-ghost'}" onclick="devSource('read')">Read from device</button>
+      <button class="btn btn-sm ${d.source==='manual'?'btn-primary':'btn-ghost'}" onclick="devSource('manual')">Enter manually</button></div>`;
+  const list = d.source==='read' ? `<div class="hint" style="margin-bottom:8px">Probes seen through ${esc(o.name)} — identity source: ${seenDevices()[0].src} (sample values):</div>
+      ${seenDevices().map((r,i)=>`<button type="button" class="choice" onclick="devPick(${i})"><div class="c-top"><span class="c-name mono" style="font-size:15px">${r.serial}</span><span class="c-kind">${r.model} · fw ${r.fw}</span></div><div class="c-desc" style="margin:2px 0 0">${r.site} · UDI-DI ${r.udi}</div></button>`).join('')}` : '';
+  const form = d.source==='manual' ? `${d.from?`<div class="wbanner green" style="margin-bottom:12px"><span>✓</span><div>Filled from ${esc(d.from)} — check before enrolling.</div></div>`:''}
+      <div class="fgrid c3">${DEV_FIELDS.map(([k,l,req])=>`<div class="field"><label for="df-${k}">${l}${req?'':' <span class="hint">(optional)</span>'}</label><input id="df-${k}" value="${esc(d[k])}" autocapitalize="off" spellcheck="false" ${k==='udi'?'inputmode="numeric"':''} oninput="devSet('${k}',this.value)"><div class="ferr" id="de-${k}"></div></div>`).join('')}</div>
+      <div class="wnav" style="margin-top:4px"><span class="hint">Only identity and the public key are stored.</span><button class="btn btn-primary" id="devEnrol" onclick="devEnrol()">Enrol device</button></div>` : '';
+  const never = `<div class="grid-2" style="gap:12px;margin-top:16px">
+      <div class="card" style="padding:14px 16px;background:var(--emerald-dim);border-color:var(--emerald-line)"><div style="font-weight:600;color:var(--emerald);margin-bottom:6px">Collected — identity</div><div style="font-size:13.5px;color:var(--body);line-height:1.7">Serial number · model · manufacturer · UDI-DI · firmware version · site · public key and hardware attestation</div></div>
+      <div class="card" style="padding:14px 16px;background:var(--red-dim);border-color:var(--red-line)"><div style="font-weight:600;color:var(--red);margin-bottom:6px">Never collected — secrets</div><div style="font-size:13.5px;color:var(--body);line-height:1.7">Private keys · passwords · API tokens · existing TLS keys · patient data. The device generates its own keys; the provisioning token is single-use.</div></div>
+    </div>`;
+  return methods + src + list + form + never;
+}
+function paintDev(){ const w=$('devCard'); if(!w) return; w.style.opacity=state.ob.online?'':'.55'; w.innerHTML=devCardHTML(); if(state.dev.source==='manual' && !state.dev.done && !state.dev.stage) paintDevNav(); }
+window.paintDev = paintDev;
+function devCardHTML(){
+  return `<div class="wiz-head"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><h3>Onboard devices</h3></div>
+    <div class="wiz-sub">Identity in, keys issued on the device — through the proxy you just deployed</div>
+    <div class="fade-in">${devBody()}</div>`;
+}
+const step3Ready = () => state.ob.online && (state.dev.done || state.dev.method==='bulk');
+function updN3(){ const n=$('n3'); if(!n) return; n.disabled=!step3Ready(); const h=$('h3'); if(h) h.textContent=hint3(); }
+function hint3(){ if(step3Ready()) return ''; if(!state.ob.online) return 'Deploy the proxy and wait for it to come online.'; return 'Enrol one device, or choose bulk onboarding.'; }
+
+/* 4 ─ Bulk */
+/* ── Bulk onboarding (step 4) ── */
+const CSV_HEAD = ['serial_number','model','manufacturer','udi_di','firmware_version','site'];
+const CSV_TEMPLATE = CSV_HEAD.join(',') + '\nBN3-2207415,Butterfly iQ3,"Butterfly Network, Inc.",' + SAMPLE_UDI['Butterfly iQ3'] + ',3.4.1,"Boston, US"\n';
+function srng(seed){ let h=seed>>>0||1; return ()=>{ h^=h<<13; h^=h>>>17; h^=h<<5; return ((h>>>0)%100000)/100000; }; }
+function sampleInventory(n){
+  const r=srng(20261208), rows=[]; n=Math.min(Math.max(1,n),100000);
+  for(let i=0;i<n;i++){
+    const x=r(), model = x<.6?'Butterfly iQ3': x<.9?'Butterfly iQ+':'Butterfly iQ';
+    const pre = model==='Butterfly iQ3'?'BN3': model==='Butterfly iQ+'?'BNP':'BNQ';
+    const fw = model==='Butterfly iQ3'?'3.4.1': model==='Butterfly iQ+'?(r()<.5?'3.1.0':'2.9.0'):'2.6.3';
+    rows.push({serial:`${pre}-${String(1000000+i*7+Math.floor(r()*7)).slice(-7)}`, model, mfr:'Butterfly Network, Inc.', udi:SAMPLE_UDI[model], fw, site:SITES[Math.floor(r()*SITES.length)]});
+  }
+  // realistic inventory defects, scaled to fleet size
+  const k = f => Math.max(n>=200?1:0, Math.round(n*f));
+  for(let j=0;j<k(37/20000);j++){ const a=Math.floor(r()*n), b=Math.floor(r()*n); if(a!==b) rows[b]={...rows[b],serial:rows[a].serial}; }
+  for(let j=0;j<k(13/20000);j++){ rows[Math.floor(r()*n)].model='BX-200'; }
+  for(let j=0;j<k(8/20000);j++){ rows[Math.floor(r()*n)].serial=''; }
+  for(let j=0;j<k(5/20000);j++){ const i=Math.floor(r()*n); rows[i].udi=rows[i].udi.slice(0,13)+((+rows[i].udi[13]+1)%10); }
+  return rows;
+}
+function parseCSV(text){
+  const out=[]; let row=[], f='', q=false;
+  for(let i=0;i<text.length;i++){ const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){ f+='"'; i++; } else q=false; } else f+=c; }
+    else if(c==='"') q=true; else if(c===','){ row.push(f); f=''; } else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n') i++; row.push(f); f=''; if(row.some(v=>v.trim()!=='')) out.push(row); row=[]; } else f+=c; }
+  row.push(f); if(row.some(v=>v.trim()!=='')) out.push(row);
+  return out;
+}
+function rowsFromCSV(text){
+  const t=parseCSV(text); if(!t.length) throw new Error('The file is empty.');
+  const head=t[0].map(h=>h.trim().toLowerCase());
+  const idx=CSV_HEAD.map(h=>head.indexOf(h));
+  const missing=CSV_HEAD.filter((h,i)=>idx[i]<0 && ['serial_number','model'].includes(h));
+  if(missing.length) throw new Error(`Missing column${missing.length>1?'s':''}: ${missing.join(', ')}. Expected header: ${CSV_HEAD.join(',')}`);
+  return t.slice(1).map(c=>({serial:(c[idx[0]]||'').trim(), model:(c[idx[1]]||'').trim(), mfr:idx[2]>=0?(c[idx[2]]||'').trim():'', udi:idx[3]>=0?(c[idx[3]]||'').trim():'', fw:idx[4]>=0?(c[idx[4]]||'').trim():'', site:idx[5]>=0?(c[idx[5]]||'').trim():''}));
+}
+function validate(rows){
+  const seen=new Map(), ok=[], issues=[], R={dup:0,miss:0,model:0,udi:0}; let old=0;
+  rows.forEach((r,i)=>{
+    const line=i+2; let why='';
+    if(!r.serial) { why='Missing serial number'; R.miss++; }
+    else if(seen.has(r.serial)) { why=`Duplicate serial (first on row ${seen.get(r.serial)})`; R.dup++; }
+    else if(!MODELS_OK.includes(r.model)) { why=`Unknown model “${r.model||'—'}”`; R.model++; }
+    else if(r.udi && !udiValid(r.udi)) { why='Invalid UDI-DI check digit'; R.udi++; }
+    if(r.serial && !seen.has(r.serial)) seen.set(r.serial,line);
+    if(why) issues.push({line,serial:r.serial,why}); else { ok.push(r); if(fwOld(r.fw)) old++; }
+  });
+  return {total:rows.length, ok, issues, R, old};
+}
+window.bulkSample = () => { const b=state.bulk; b.source='sample'; b.file=`Butterfly asset inventory (sample, ${fmt(state.fleet)} rows)`; b.err=''; b.report=validate(sampleInventory(state.fleet)); b.dry=false; render(); };
+window.bulkFile = inp => {
+  const f=inp.files&&inp.files[0]; if(!f) return; const b=state.bulk;
+  if(f.size>20*1024*1024){ b.err='File is larger than 20 MB — split it and import in parts.'; render(); return; }
+  const rd=new FileReader();
+  rd.onload=()=>{ try{ const rows=rowsFromCSV(String(rd.result)); if(!rows.length) throw new Error('No device rows below the header.'); b.source='file'; b.file=f.name; b.err=''; b.report=validate(rows); b.dry=false; }catch(e){ b.err=e.message; b.report=null; } render(); };
+  rd.onerror=()=>{ b.err='Could not read the file.'; render(); };
+  rd.readAsText(f);
+};
+window.bulkReset = () => { Object.assign(state.bulk,{source:null,file:'',report:null,dry:false,err:''}); render(); };
+function waves(rep){
+  const n=rep.ok.length, w1=Math.max(1,Math.round(n*.02)), w2=Math.round(n*.33);
+  return [{name:'Wave 1 · pilot — sites behind the first proxy', n:w1},{name:'Wave 2 · regional cohorts', n:Math.min(w2,n-w1)},{name:'Wave 3 · remaining installed base', n:Math.max(0,n-w1-w2)}].filter(w=>w.n>0);
+}
+window.bulkDry = () => { state.bulk.dry=true; render(); };
+window.bulkRun = () => {
+  const b=state.bulk; if(b.running||b.done||!b.report) return; b.running=true; b.onboarded=0; render();
+  const W=waves(b.report), N=400, total=b.report.total, okShare=b.report.ok.length/total;
+  let wi=0, dotAt=0;
+  const finish=()=>{ b.running=false; b.done=true; b.onboarded=b.report.ok.length; state.rolled=true; state.devices.forEach(d=>{ d.algo='ml_kem_768'; d.keyAge='1d'; }); resolve([0]); if(state.screen===4) render(); };
+  function runWave(){
+    if(wi>=W.length){ finish(); return; }
+    const w=W[wi]; const start=b.onboarded, end=start+w.n; b.wave=wi+1;
+    if($('bulkWave')) $('bulkWave').textContent=w.name+'…';
+    let c=start; const step=Math.max(1,Math.ceil(w.n/40));
+    const iv=setInterval(()=>{
+      c=Math.min(end,c+step); b.onboarded=c;
+      const target=Math.floor(N*okShare*(c/b.report.ok.length));
+      while(dotAt<target){ const d=$('d'+dotAt); if(d) d.classList.add('safe'); dotAt++; }
+      if($('bulkCount')) $('bulkCount').textContent=fmt(c);
+      if($('rollBar')) $('rollBar').style.width=Math.round(c/total*100)+'%';
+      if(c>=end){ clearInterval(iv); wi++; setTimeout(runWave,300); }
+    },35);
+  }
+  runWave();
+};
+window.bulkFind = v => { state.bulk.search=v; const el=$('findOut'); if(el) el.innerHTML=findHTML(); };
+window.copyIssues = btn => { const r=state.bulk.report; if(!r) return; copyText('row,serial_number,problem\n'+r.issues.map(i=>`${i.line},${i.serial},"${i.why.replace(/"/g,'""')}"`).join('\n'), btn); };
+function findHTML(){
+  const b=state.bulk, q=(b.search||'').trim().toUpperCase(); if(!q || !b.report) return '';
+  const hits=[]; for(const r of b.report.ok){ if(r.serial.toUpperCase().includes(q)){ hits.push({...r,st:b.done?'Protected':'Ready'}); if(hits.length>=6) break; } }
+  for(const i of b.report.issues){ if(hits.length>=8) break; if((i.serial||'').toUpperCase().includes(q)) hits.push({serial:i.serial,model:'',site:'',st:i.why,bad:true}); }
+  if(!hits.length) return `<div class="hint" style="margin-top:8px">No device with a serial containing “${esc(q)}”.</div>`;
+  return `<div class="scroll" style="margin-top:8px"><table class="t" style="min-width:460px"><thead><tr><th>Serial</th><th>Model</th><th>Site</th><th>Status</th></tr></thead><tbody>${hits.map(h=>`<tr><td class="mono">${esc(h.serial)}</td><td>${esc(h.model)}</td><td>${esc(h.site)}</td><td>${h.bad?`<span class="pill red">${esc(h.st)}</span>`:`<span class="pill ${h.st==='Protected'?'green':'amber'}">${h.st}</span>`}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function bulkGrid(){
+  let h=''; const r=state.bulk.report, okShare=r?r.ok.length/r.total:1, safe=state.bulk.done?Math.floor(400*okShare):0;
+  for(let i=0;i<400;i++) h+=`<div class="dot ${i<safe?'safe':''}" id="d${i}"></div>`;
+  return `<div class="dots" role="img" aria-label="Fleet onboarding grid">${h}</div>`;
+}
+function s4(){
+  const b=state.bulk, r=b.report;
+  const source = `<div class="card">
+    <div class="eyebrow">1 · Inventory</div>
+    ${r?`<div class="kv-row"><span class="kv-key">Source</span><span class="kv-val" style="overflow-wrap:anywhere">${esc(b.file)}</span></div>
+         <div class="kv-row"><span class="kv-key">Rows</span><span class="kv-val">${fmt(r.total)}</span></div>
+         ${b.running||b.done?'':'<div class="row-actions" style="margin-top:12px"><button class="btn btn-ghost btn-sm" onclick="bulkReset()">Use a different file</button></div>'}`
+      :`<p style="font-size:14px;color:var(--body);margin-bottom:12px">Import Butterfly’s asset inventory — one row per probe, identity only.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" onclick="bulkSample()">Use sample inventory (${fmt(state.fleet)} probes)</button>
+          <label class="btn btn-ghost btn-sm" style="cursor:pointer">Upload CSV<input type="file" accept=".csv,text/csv" style="position:absolute;left:-999px" onchange="bulkFile(this)"></label>
+          <button class="btn btn-ghost btn-sm" onclick="copyText(CSV_TEMPLATE_TXT,this)">Copy CSV template</button>
+        </div>
+        <p class="note">Columns: <span class="mono">${CSV_HEAD.join(', ')}</span>. Serial and model are required. The file stays in your browser.</p>
+        ${b.err?`<div class="wbanner" style="background:var(--red-dim);border:1px solid var(--red-line);color:var(--red);margin:12px 0 0">${esc(b.err)}</div>`:''}`}
+  </div>`;
+  const report = r ? `<div class="card">
+    <div class="eyebrow">2 · Validation</div>
+    <div class="grid-4 keep2" style="margin-bottom:12px">
+      <div class="metric-box"><div class="metric-num good">${fmt(r.ok.length)}</div><div class="metric-label">Ready to onboard</div></div>
+      <div class="metric-box"><div class="metric-num bad">${fmt(r.issues.length)}</div><div class="metric-label">Rejected</div></div>
+      <div class="metric-box"><div class="metric-num warn">${fmt(r.old)}</div><div class="metric-label">Old firmware · proxy only</div></div>
+      <div class="metric-box"><div class="metric-num bluec">${fmt(r.total)}</div><div class="metric-label">Rows checked</div></div>
+    </div>
+    <div style="font-size:13.5px;color:var(--body);line-height:1.8">${[['dup','duplicate serials'],['model','unknown models'],['miss','missing serials'],['udi','invalid UDI-DI']].map(([k,l])=>`<span style="margin-right:14px"><b class="${r.R[k]?'bad':'good'}">${fmt(r.R[k])}</b> ${l}</span>`).join('')}</div>
+    ${r.issues.length?`<div class="scroll" style="margin-top:10px"><table class="t" style="min-width:460px"><thead><tr><th>Row</th><th>Serial</th><th>Problem</th></tr></thead><tbody>${r.issues.slice(0,6).map(i=>`<tr><td class="mono">${i.line}</td><td class="mono">${esc(i.serial||'—')}</td><td>${esc(i.why)}</td></tr>`).join('')}</tbody></table></div>
+      <div class="row-actions" style="margin-top:10px"><button class="btn btn-ghost btn-sm" onclick="copyIssues(this)">Copy all ${fmt(r.issues.length)} issues as CSV</button><span class="hint">Rejected rows go back to the asset team; nothing invalid is onboarded.</span></div>`:'<div class="banner-done" style="margin-top:10px">✓ No problems found.</div>'}
+  </div>` : '';
+  const W = r ? waves(r) : [];
+  const plan = r && r.ok.length ? `<div class="card">
+    <div class="eyebrow">3 · Wave plan · through ${esc(state.ob.name)}</div>
+    ${W.map((w,i)=>`<div class="kv-row"><span class="kv-key">${w.name}</span><span class="kv-val">${fmt(w.n)}${b.wave>i&&(b.running||b.done)?' ✓':''}</span></div>`).join('')}
+    <div class="kv-row"><span class="kv-key">Change window</span><span class="kv-val">Sun 02:00–04:00 site time</span></div>
+    ${b.dry?`<div class="wbanner green" style="margin:12px 0 0"><span>✓</span><div>Dry run passed — ${fmt(r.ok.length)} devices, 0 config conflicts, ${W.length} change window${W.length>1?'s':''}. No device was changed.</div></div>`:''}
+    <div class="row-actions" style="margin-top:14px">
+      ${b.done?'':`<button class="btn btn-ghost btn-sm" onclick="bulkDry()" ${b.running?'disabled':''}>Dry run</button>
+      <button class="btn btn-primary btn-sm" id="bulkGo" onclick="bulkRun()" ${b.dry&&!b.running?'':'disabled'}>${b.running?'<span class="spinner"></span> Onboarding…':'Start onboarding'}</button>
+      ${b.dry?'':'<span class="hint">Run the dry run first.</span>'}`}
+    </div>
+  </div>` : '';
+  const prog = `<div class="card">
+    <div class="eyebrow">Fleet onboarding</div>
+    ${bulkGrid()}
+    <div class="progress-track"><div class="progress-fill" id="rollBar" style="width:${b.done&&r?Math.round(r.ok.length/r.total*100):0}%"></div></div>
+    <div style="display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--body);flex-wrap:wrap"><span id="bulkWave" aria-live="polite">${b.done?'All waves complete':b.running?'Starting…':'Waiting for inventory'}</span><span class="mono"><span id="bulkCount">${fmt(b.onboarded||0)}</span> / ${fmt(r?r.total:state.fleet)}</span></div>
+    <div class="legend" style="margin-top:10px"><span><i class="sw" style="background:var(--emerald)"></i>Onboarded · ML-KEM-768</span><span><i class="sw" style="background:rgba(248,113,113,.55)"></i>${b.done?'Rejected — fix and re-run':'Not yet onboarded'}</span></div>
+    ${b.done?`<div class="banner-done">✓ ${fmt(r.ok.length)} probes onboarded by serial · ${fmt(r.R.dup)} duplicates · ${fmt(r.R.model)} unknown models · ${fmt(r.R.miss)} missing serials${r.R.udi?` · ${fmt(r.R.udi)} invalid UDI`:''} held back.</div>`:''}
+    ${r?`<div class="field" style="margin-top:16px"><label for="findSerial">Find a device by serial</label><input id="findSerial" placeholder="e.g. BN3-22" value="${esc(b.search||'')}" autocapitalize="characters" spellcheck="false" oninput="bulkFind(this.value)"></div><div id="findOut">${findHTML()}</div>`:''}
+  </div>`;
+  return `<h1 class="screen-title">Bulk-Onboard the Fleet</h1>
+  <p class="screen-sub">One device proved the flow. Now the whole installed base: import the inventory, let the platform reject bad rows before anything changes, rehearse with a dry run, then onboard in waves inside the change window.</p>
+  <div class="grid-2" style="align-items:start">
+    <div style="display:flex;flex-direction:column;gap:16px">${source}${report}${plan}</div>
+    <div style="display:flex;flex-direction:column;gap:16px">${prog}
+      <div class="tier" style="border-color:var(--gold-line)"><h4 class="warn">Installed base → transparent proxy</h4><p>No firmware change, no re-certification. Older firmware stays on the proxy.</p></div>
+      <div class="tier" style="border-color:var(--blue-line)"><h4 class="bluec">Next-generation devices → Edge SDK</h4><p>361 KB library in firmware · ML-KEM-768 in 61 µs on ARM Cortex-A76 · 72-hour offline key cache.</p></div>
     </div>
   </div>
-  <p class="note">Simulation for illustration. Phase sizes and timing are set with Butterfly’s operations team.</p>
-  <div class="row-actions"><button class="btn btn-primary" onclick="next()" ${state.rolled?'':'disabled'} id="n3">Next: crypto-agility, live →</button></div>`;
+  <p class="note">Sample inventory and timings are illustrative; serials and UDI-DIs are made-up values. An uploaded CSV is validated in the browser only.</p>
+  <div class="row-actions"><button class="btn btn-primary" onclick="next()" ${b.done?'':'disabled'} id="n4">Next: crypto-agility, live →</button>${b.done?'':'<span class="hint" id="h4">Import, dry-run and onboard the inventory to continue.</span>'}</div>`;
 }
-window.runRollout = () => {
-  if(state.rolled||state.rolling) return; state.rolling=true;
-  $('rollBtn').disabled=true; $('rollBtn').innerHTML='<span class="spinner"></span> Rolling out…';
-  const N=400, start=Math.round(N*Math.min(1,1500/state.fleet));
-  const phases=[[start,Math.round(N*.35),'Phase 1 · next cohort'],[Math.round(N*.35),N,'Phase 2 · full installed base']];
-  let p=0;
-  function runPhase(){
-    if(!$('rollBtn')){ state.rolled=true; state.rolling=false; resolve([0]); return; } // user navigated away
-    if(p>=phases.length){ state.rolled=true; state.rolling=false; resolve([0]);
-      $('rollBtn').innerHTML='✓ Rollout complete'; $('rollLabel').textContent='Full installed base on ML-KEM-768';
-      $('rollDone').innerHTML='<div class="banner-done fade-in">✓ Exposure closed going forward: new sessions across the fleet use post-quantum key exchange.</div>';
-      $('n3').disabled=false; return; }
-    const [a,b,label]=phases[p]; $('rollLabel').textContent=label+'…';
-    let i=Math.max(a,0); const iv=setInterval(()=>{
-      if(!$('rollBar')){ clearInterval(iv); runPhase(); return; }
-      for(let k=0;k<6&&i<b;k++,i++){ const d=$('d'+i); if(d) d.classList.add('safe'); }
-      const pct=Math.round(i/N*100); $('rollBar').style.width=pct+'%'; $('rollPct').textContent=pct+'%';
-      if(i>=b){ clearInterval(iv); p++; setTimeout(runPhase,350); } },30);
-  }
-  runPhase();
-};
 
-/* 4 */
-function s4(){
-  const rows=state.devices.map(d=>`<tr><td class="mono">${d.id}</td><td>${d.site}</td><td><span class="pill ${d.algo==='ml_kem_768'?'teal':'purple'}">${ALGOS[d.algo]}</span></td><td>${d.pending?`<span class="pill amber">→ ${ALGOS[d.pending]}</span>`:'<span style="color:var(--dim)">—</span>'}</td><td class="mono">${d.keyAge}</td></tr>`).join('');
+window.CSV_TEMPLATE_TXT = CSV_TEMPLATE;
+
+/* 5 ─ Crypto-agility */
+function s5(){
+  const rows=state.devices.map(d=>`<tr><td class="mono">${d.id}</td><td>${d.site}</td><td><span class="pill ${d.algo==='ml_kem_768'?'teal':d.algo==='rsa_2048'?'red':'purple'}">${ALGO_LABEL[d.algo]||d.algo}</span></td><td>${d.pending?`<span class="pill amber">→ ${ALGO_LABEL[d.pending]||d.pending}</span>`:'<span style="color:var(--dim)">—</span>'}</td><td class="mono">${d.keyAge}</td></tr>`).join('');
   return `<h1 class="screen-title">Crypto-Agility, Live</h1>
-  <p class="screen-sub">If a standard weakens, Butterfly changes the fleet in one push — not a recall. Remote key rotation and algorithm-family switching on deployed devices are in production today.</p>
+  <p class="screen-sub">Once enrolled, Butterfly can change the fleet’s cryptography in one push — not a recall. If a standard weakens, the switch reaches every device in its next heartbeat.</p>
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px">
       <div class="eyebrow" style="margin:0">Device cohort · console view</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
         <label for="algoSel" style="position:absolute;left:-999px">Target algorithm</label>
-        <select id="algoSel">${Object.entries(ALGOS).map(([k,v])=>`<option value="${k}" ${k==='hybrid_x25519_mlkem768'?'selected':''}>${v}</option>`).join('')}</select>
+        <select id="algoSel" class="console-sel">${Object.entries(ALGOS).map(([k,v])=>`<option value="${k}" ${k==='hybrid_x25519_mlkem768'?'selected':''}>${v}</option>`).join('')}</select>
         <button class="btn btn-primary btn-sm" onclick="pushAlgo()" ${state.busy?'disabled':''}>Push algorithm change</button>
         <button class="btn btn-ghost btn-sm" onclick="rotateKeys()" ${state.busy?'disabled':''}>Rotate keys</button>
       </div>
     </div>
     <div class="grid-4 keep2" style="margin-bottom:16px">
-      <div class="metric-box"><div class="metric-num warn" id="pendCt">${state.devices.filter(d=>d.pending).length}</div><div class="metric-label">Pending switches</div></div>
+      <div class="metric-box"><div class="metric-num warn">${state.devices.filter(d=>d.pending).length}</div><div class="metric-label">Pending switches</div></div>
       <div class="metric-box"><div class="metric-num purp">30 s</div><div class="metric-label">Heartbeat</div></div>
       <div class="metric-box"><div class="metric-num bluec">3</div><div class="metric-label">Algorithms available</div></div>
       <div class="metric-box"><div class="metric-num good">0</div><div class="metric-label">Firmware changes</div></div>
@@ -485,7 +1025,7 @@ function s4(){
   </div>
   <div id="agDone">${state.agilityDone?'<div class="banner-done">✓ Algorithm and keys changed on deployed devices — zero firmware change, every step signed.</div>':''}</div>
   <p class="note">Simulated cohort and timings compressed for the demo. Production supports ML-KEM-768, hybrid X25519 + ML-KEM-768 and HQC-256.</p>
-  <div class="row-actions"><button class="btn btn-primary" onclick="next()" ${state.agilityDone?'':'disabled'} id="n4">Now risk 2: today’s manual response →</button></div>`;
+  <div class="row-actions"><button class="btn btn-primary" onclick="next()" ${state.agilityDone?'':'disabled'} id="n5">Now risk 2: today’s manual response →</button>${state.agilityDone?'':'<span class="hint" id="h5">Push an algorithm change to continue.</span>'}</div>`;
 }
 function addLog(h){ state.log.push(h); const el=$('log'); if(el){ el.innerHTML=state.log.join('<br>'); el.scrollTop=el.scrollHeight; } }
 function setFlow(n){ state.flowN=n; for(let i=1;i<=4;i++){ const e=$('f'+i); if(e) e.classList.toggle('on',i<=n); } }
@@ -496,23 +1036,23 @@ window.pushAlgo = () => {
   state.devices.forEach(d=>d.pending=target); render(); setFlow(1);
   addLog(`<span class="hi">${ts()}</span> PATCH /edge-devices/{cohort}/algorithm → pending_algorithm=${target} (5 devices)`);
   setTimeout(()=>{ setFlow(2); addLog(`<span class="hi">${ts()}</span> heartbeat responses delivered pending_algorithm to 5/5 devices`); },900);
-  setTimeout(()=>{ state.devices.forEach(d=>{ d.algo=target; d.pending=null; }); if(state.screen===4) render(); setFlow(3);
+  setTimeout(()=>{ state.devices.forEach(d=>{ d.algo=target; d.pending=null; }); if(state.screen===5) render(); setFlow(3);
     addLog(`<span class="hi">${ts()}</span> devices switched locally · heartbeat algorithm_confirmed=${target}`); },1900);
   setTimeout(()=>{ setFlow(4); addLog(`<span class="ok">${ts()} ✓ backend ACK · key_algorithm=${target} · pending cleared · record signed ML-DSA-65 sig:${hex(16)}…</span>`);
     state.busy=false; state.agilityDone=true; resolve([1]);
     if($('agDone')) $('agDone').innerHTML='<div class="banner-done fade-in">✓ Algorithm and keys changed on deployed devices — zero firmware change, every step signed.</div>';
-    reenable(); if($('n4')) $('n4').disabled=false; },2900);
+    reenable(); if($('n5')) $('n5').disabled=false; $('h5')?.remove(); },2900);
 };
 window.rotateKeys = () => {
   if(state.busy) return; state.busy=true; document.querySelectorAll('.btn-sm').forEach(b=>b.disabled=true);
   addLog(`<span class="hi">${ts()}</span> POST /edge-devices/{cohort}/rotate (5 devices)`);
-  setTimeout(()=>{ state.devices.forEach(d=>d.keyAge='0d'); state.busy=false; if(state.screen===4) render();
+  setTimeout(()=>{ state.devices.forEach(d=>d.keyAge='0d'); state.busy=false; if(state.screen===5) render();
     addLog(`<span class="ok">${ts()} ✓ 5/5 keys rotated via heartbeat · previous keys revoked · signed sig:${hex(16)}…</span>`); reenable(); },1200);
 };
 
-/* 5 */
+/* 6 ─ Manual response */
 let manualTimer=null;
-function s5(){
+function s6(){
   return `<h1 class="screen-title">Today: Manual Response</h1>
   <p class="screen-sub">Each alert waits for an analyst, who triages it, finds the device and owner, contains it by hand and writes up the evidence. The queue below runs on a compressed clock.</p>
   <div class="metric-grid">
@@ -535,8 +1075,20 @@ function startManual(){
     if(i>14) clearInterval(manualTimer); },700);
 }
 
-/* 6 */
-function s6(){
+/* 7 ─ SENTINEL */
+const T3 = ALERTS.findIndex(a=>a.tier===3);
+const REJECT_TEXT = 'Rejected by CISO · cohort keeps updating; SOC to investigate the source';
+function decisionCard(){
+  if(!state.sentinelOn || state.approved || state.rejected) return '';
+  const a=ALERTS[T3];
+  return `<div class="decision fade-in" role="region" aria-label="Decision waiting for you">
+    <div class="d-text"><div class="d-k">⚠ 1 decision waits for you · Tier 3</div><div class="d-t">${a.t}</div><div class="d-s">${a.src} · proposed: ${a.act}</div></div>
+    <div class="d-btns"><button class="btn btn-primary btn-sm" onclick="approve(${T3})">Approve</button><button class="btn btn-ghost btn-sm" onclick="reject(${T3})">Reject</button></div>
+  </div>`;
+}
+const decidedT3 = () => state.approved || state.rejected;
+function hint7(){ if(decidedT3()) return ''; return state.sentinelOn ? 'Decide on the Tier 3 action above to continue.' : 'Enable SENTINEL response to continue.'; }
+function s7(){
   return `<h1 class="screen-title">SENTINEL Autonomous Response</h1>
   <p class="screen-sub">The OODA loop — observe, orient, decide, act — runs on the engine. Butterfly sets the policy: routine actions run automatically, high-impact ones wait for a person. Every decision is signed.</p>
   <div class="grid-3" style="margin-bottom:18px">
@@ -549,18 +1101,19 @@ function s6(){
       <div class="eyebrow" style="margin:0">Same queue — with SENTINEL</div>
       <button class="btn btn-primary btn-sm" id="sentBtn" onclick="runSentinel()" ${state.sentinelOn?'disabled':''}>${state.sentinelOn?'✓ SENTINEL active':'▶ Enable SENTINEL response'}</button>
     </div>
+    <div id="decisionBox">${decisionCard()}</div>
     <div class="scroll"><table class="t" style="min-width:640px"><thead><tr><th>Alert</th><th>Tier</th><th>Action</th><th>Record</th></tr></thead><tbody>
-      ${ALERTS.map((a,i)=>`<tr><td>${a.t}<div class="mono" style="font-size:12px;color:var(--muted)">${a.src}</div></td><td id="tr${i}">${state.sentinelOn?TIER_PILL[a.tier]:'<span style="color:var(--dim)">—</span>'}</td><td id="ac${i}" style="font-size:13px">${state.sentinelOn?(a.tier===3&&!state.approved?`<button class="btn btn-ghost btn-sm" onclick="approve(${i})">Approve: ${a.act}</button>`:a.act+(a.tier===3?' · approved by CISO':'')):''}</td><td id="rc${i}">${state.sentinelOn&&(a.tier<3||state.approved)?'<span class="pill teal">signed</span>':''}</td></tr>`).join('')}
+      ${ALERTS.map((a,i)=>`<tr><td>${a.t}<div class="mono" style="font-size:12px;color:var(--muted)">${a.src}</div></td><td id="tr${i}">${state.sentinelOn?TIER_PILL[a.tier]:'<span style="color:var(--dim)">—</span>'}</td><td id="ac${i}" style="font-size:13px">${state.sentinelOn?(a.tier===3?(state.approved?a.act+' · approved by CISO':state.rejected?REJECT_TEXT:'<span class="hint">Waiting for your decision ↑</span>'):a.act):''}</td><td id="rc${i}">${state.sentinelOn&&(a.tier<3||decidedT3())?'<span class="pill teal">signed</span>':''}</td></tr>`).join('')}
     </tbody></table></div>
   </div>
   <div class="metric-grid" id="sMetrics" style="${state.sentinelOn?'':'opacity:.35'}">
     <div class="metric-box"><div class="metric-num good">32 µs</div><div class="metric-label">Engine decision cycle (AWS c6a)</div></div>
     <div class="metric-box"><div class="metric-num warn" id="autoCt">${state.sentinelOn?'5 of 6':'—'}</div><div class="metric-label">Contained without a ticket</div></div>
-    <div class="metric-box"><div class="metric-num purp" id="evCt">${state.sentinelOn?(state.approved?'6':'5'):'—'}</div><div class="metric-label">Evidence records auto-signed</div></div>
+    <div class="metric-box"><div class="metric-num purp" id="evCt">${state.sentinelOn?(decidedT3()?'6':'5'):'—'}</div><div class="metric-label">Evidence records auto-signed</div></div>
   </div>
-  <div id="sDone">${state.approved?'<div class="banner-done">✓ Routine attacks contained automatically. The analyst made one decision — the one that mattered.</div>':''}</div>
+  <div id="sDone">${decidedT3()?'<div class="banner-done">✓ Routine attacks contained automatically. The analyst made one decision — the one that mattered.</div>':''}</div>
   <div class="callout"><strong>Scope, stated plainly:</strong> SENTINEL automates response at the device, key and connection layer and exports signed records to Butterfly’s SIEM. It strengthens the SOC; it does not replace it. Rollout path: observe-only → recommend → act.</div>
-  <div class="row-actions"><button class="btn btn-primary" onclick="next()" ${state.approved?'':'disabled'} id="n6">See the value worksheet →</button></div>`;
+  <div class="row-actions"><button class="btn btn-primary" onclick="next()" ${decidedT3()?'':'disabled'} id="n7">See the value worksheet →</button><span class="hint" id="h7">${hint7()}</span></div>`;
 }
 window.runSentinel = () => {
   if(state.sentinelOn) return; const b=$('sentBtn'); b.disabled=true; b.innerHTML='<span class="spinner"></span> Observe → Orient → Decide → Act';
@@ -569,22 +1122,24 @@ window.runSentinel = () => {
     if(i===ALERTS.length-1) state.sentinelOn=true;
     if(!$('tr'+i)) return;
     $('tr'+i).innerHTML=TIER_PILL[a.tier];
-    $('ac'+i).innerHTML = a.tier===3 ? `<button class="btn btn-ghost btn-sm" onclick="approve(${i})">Approve: ${a.act}</button>` : `<span class="fade-in">${a.act}</span>`;
+    $('ac'+i).innerHTML = a.tier===3 ? '<span class="hint">Waiting for your decision ↑</span>' : `<span class="fade-in">${a.act}</span>`;
     if(a.tier<3) $('rc'+i).innerHTML=`<span class="pill teal" title="sig:${hex(24)}">signed</span>`;
-    if(i===ALERTS.length-1){ b.innerHTML='✓ SENTINEL active'; $('autoCt').textContent='5 of 6'; $('evCt').textContent='5'; }
+    if(i===ALERTS.length-1){ b.innerHTML='✓ SENTINEL active'; $('autoCt').textContent='5 of 6'; $('evCt').textContent='5'; $('decisionBox').innerHTML=decisionCard(); $('h7').textContent=hint7(); }
   },350*(i+1)));
 };
-window.approve = i => {
-  state.approved=true; const a=ALERTS[i];
-  $('ac'+i).innerHTML=`<span class="fade-in">${a.act} · approved by CISO</span>`;
+function decided(i,text){
+  $('ac'+i).innerHTML=`<span class="fade-in">${text}</span>`;
   $('rc'+i).innerHTML='<span class="pill teal">signed</span>';
-  $('evCt').textContent='6'; resolve([2,3]);
+  $('evCt').textContent='6'; resolve([2]);
+  $('decisionBox').innerHTML=''; $('h7').textContent='';
   $('sDone').innerHTML='<div class="banner-done fade-in">✓ Routine attacks contained automatically. The analyst made one decision — the one that mattered.</div>';
-  $('n6').disabled=false;
-};
+  $('n7').disabled=false;
+}
+window.approve = i => { state.approved=true; decided(i, `${ALERTS[i].act} · approved by CISO`); };
+window.reject = i => { state.rejected=true; decided(i, REJECT_TEXT); };
 
-/* 7 */
-function s7(){
+/* 8 ─ Value */
+function s8(){
   return `<h1 class="screen-title">Value Worksheet</h1>
   <p class="screen-sub">Every input is an assumption Butterfly controls. Replace them with SOC data after the baseline in Phase 1 — the outputs update instantly.</p>
   <div class="grid-2">
@@ -603,26 +1158,26 @@ function s7(){
     <div class="tier"><h4 class="purp">Audit-ready</h4><p>Signed evidence for FDA files, HIPAA and hospital questionnaires — generated, not assembled.</p></div>
     <div class="tier"><h4 class="good">Revenue protected</h4><p>“Quantum-safe” as a differentiator in hospital and government tenders.</p></div>
   </div>
-  <div class="row-actions"><button class="btn btn-primary" onclick="next()">Rollout & board ask →</button></div>`;
+  <div class="row-actions"><button class="btn btn-primary" onclick="next()">Rollout &amp; board ask →</button></div>`;
 }
 function inp(k,label){ return `<div class="kv-row" style="align-items:center;flex-wrap:wrap"><label class="kv-key" for="in-${k}">${label}</label><input id="in-${k}" class="num" type="number" inputmode="decimal" min="0" value="${state.inputs[k]}" oninput="state.inputs['${k}']=Math.max(0,+this.value||0);calc()"></div>`; }
 window.calc = () => {
-  const {alerts,mins,share,cost}=state.inputs; const hrs=alerts*mins*(Math.min(share,100)/100)/60; const fte=hrs/7.5; const yr=hrs*230;
+  const {alerts,mins,share,cost}=state.inputs; const sh=Math.min(share,100)/100; const hrs=alerts*mins*sh/60; const fte=hrs/7.5; const yr=hrs*230;
   const el=$('outs'); if(!el) return;
   el.innerHTML=`<div class="kv-row"><span class="kv-key">Analyst hours returned / day</span><span class="kv-val warn">${hrs.toFixed(1)}</span></div>
   <div class="kv-row"><span class="kv-key">Equivalent analyst FTE</span><span class="kv-val warn">${fte.toFixed(1)}</span></div>
   <div class="kv-row"><span class="kv-key">Hours returned / year</span><span class="kv-val warn">${fmt(yr)}</span></div>
   <div class="kv-row"><span class="kv-key">Capacity value / year</span><span class="kv-val good">$${fmt(fte*cost)}</span></div>
-  <div class="kv-row"><span class="kv-key">Signed evidence records / year</span><span class="kv-val purp">${fmt(alerts*(Math.min(share,100)/100)*230)}</span></div>
+  <div class="kv-row"><span class="kv-key">Signed evidence records / year</span><span class="kv-val purp">${fmt(alerts*sh*230)}</span></div>
   <div class="callout" style="margin-bottom:0"><strong>Read this as capacity, not headcount cuts:</strong> the same team covers a far larger fleet.</div>`;
 };
 
-/* 8 */
-function s8(){
-  return `<h1 class="screen-title">Rollout & Board Ask</h1>
+/* 9 ─ Board ask */
+function s9(){
+  return `<h1 class="screen-title">Rollout &amp; Board Ask</h1>
   <p class="screen-sub">Three phases, each one earning the next — measured against KPIs the board can track.</p>
   <div class="grid-3">
-    <div class="tier" style="border-top:3px solid var(--emerald)"><div class="mono good" style="font-size:12px">PHASE 1 · 0–90 DAYS</div><h4 style="margin:6px 0">Expand & baseline</h4><p>Next device cohort on the proxy · autonomous response in observe-only mode · baseline alert volume and time-to-contain with the SOC.</p></div>
+    <div class="tier" style="border-top:3px solid var(--emerald)"><div class="mono good" style="font-size:12px">PHASE 1 · 0–90 DAYS</div><h4 style="margin:6px 0">Onboard &amp; baseline</h4><p>First proxies deployed · devices onboarded by serial and UDI · pilot wave on ML-KEM-768 · autonomous response in observe-only mode · baseline alert volume and time-to-contain with the SOC.</p></div>
     <div class="tier" style="border-top:3px solid var(--gold)"><div class="mono warn" style="font-size:12px">PHASE 2 · 3–6 MONTHS</div><h4 style="margin:6px 0">Full installed base</h4><p>Proxy across the remaining fleet · Tier 1 automation live, Tier 2 after joint review · signed evidence into SIEM and audit files.</p></div>
     <div class="tier" style="border-top:3px solid var(--purple)"><div class="mono purp" style="font-size:12px">PHASE 3 · 6–12 MONTHS</div><h4 style="margin:6px 0">Built in from the start</h4><p>Edge SDK in next-generation firmware · quantum-safe statement in FDA submissions · fleet-wide crypto-agility drills.</p></div>
   </div>
@@ -631,27 +1186,96 @@ function s8(){
   </div>
   <h3 style="font-family:var(--fd);margin:28px 0 12px;font-size:19px">The board ask</h3>
   <div class="grid-3">
-    <div class="ask"><div class="big">1</div><div><h4>Approve the phased expansion</h4><p>From 1,500 devices to the full installed base.</p></div></div>
+    <div class="ask"><div class="big">1</div><div><h4>Approve the phased rollout</h4><p>From 0 devices today to the full installed base of ${fmt(state.fleet)}.</p></div></div>
     <div class="ask"><div class="big">2</div><div><h4>Approve staged automation</h4><p>Observe-only first, then Tier 1 and Tier 2 under Butterfly policy.</p></div></div>
-    <div class="ask"><div class="big">3</div><div><h4>Commit to quantum-safe</h4><p>In FDA submissions and hospital tenders.</p></div></div>
+    <div class="ask"><div class="big">3</div><div><h4>Commit to quantum-safe</h4><p>In FDA submissions and hospital tenders — starting with the evidence pack on the next step.</p></div></div>
   </div>
   <div class="callout purple"><strong>Governance:</strong> Butterfly holds the master key (Shamir 3-of-5). Butterfly sets the response tiers and can pause automation fleet-wide. Every decision is ML-DSA-65 signed. Implements NIST FIPS 203/204/205 algorithms; FIPS 140-3 module validation is not claimed. Runs SaaS, on-premise or air-gapped.</div>
-  <p class="note">Illustrative walkthrough — device IDs, alerts, signatures and timings are simulated. Figures marked as assumptions are placeholders for Butterfly data.</p>`;
+  <div class="row-actions"><button class="btn btn-primary" onclick="next()">Last: submit evidence to the regulator →</button></div>`;
 }
 
-const SCREENS=[s1,s2,s3,s4,s5,s6,s7,s8];
+/* 10 ─ Evidence to the regulator */
+const REGS = {
+  fda:   {name:'FDA (US) · CDRH', channel:'CDRH Portal', types:['Premarket cybersecurity documentation — FD&C Act §524B','Postmarket cybersecurity update']},
+  swiss: {name:'Swissmedic (CH)', channel:'Swissmedic Portal', types:['MedDO technical documentation update']},
+  eu:    {name:'EU Notified Body (MDR)', channel:'Notified Body portal', types:['MDR technical documentation update']},
+};
+const EVIDENCE = [
+  {k:'idreg',t:'Device identity register', d:'Serial, model, manufacturer and UDI-DI for every protected probe', ready:()=>state.bulk.done, from:4},
+  {k:'cbom', t:'Cryptographic bill of materials', d:'Key exchange and signature algorithms per device, by serial · CycloneDX CBOM', ready:()=>state.bulk.done, from:4},
+  {k:'pqc',  t:'PQC migration attestation', d:'Share of fleet on ML-KEM-768, by onboarding wave — rejected rows listed', ready:()=>state.bulk.done, from:4},
+  {k:'proxy',t:'Proxy deployment record', d:'Config, image and enforced frameworks for the onboarded proxy', ready:()=>state.ob.online, from:3},
+  {k:'enrol',t:'Device enrolment record', d:'Attestation, certificate and public-key fingerprint — no private key collected', ready:()=>state.dev.done||state.bulk.done, from:3},
+  {k:'sbom', t:'Software bill of materials', d:'Proxy image components · CycloneDX SBOM', ready:()=>state.ob.online, from:3},
+  {k:'agile',t:'Crypto-agility test record', d:'Algorithm push and key rotation on deployed devices', ready:()=>state.agilityDone, from:5},
+  {k:'ir',   t:'Signed incident-response log', d:'SENTINEL actions and the human Tier 3 decision', ready:()=>decidedT3(), from:7},
+  {k:'kms',  t:'Key custody attestation', d:'Master key held by Butterfly, Shamir 3-of-5', ready:()=>true, from:0},
+];
+const SUB_STAGES = ['Pack sealed and signed (ML-DSA-65)','Uploaded to the submission channel','Received by the regulator','Acknowledged'];
+function sig(k){ return state.ev.sigs[k] || (state.ev.sigs[k]='ml-dsa-65:'+hex(24)); }
+window.evReg = v => { state.ev.reg=v; state.ev.type=0; render(); };
+window.evType = v => { state.ev.type=+v; };
+window.evSign = c => { state.ev.signed=c; const b=$('subBtn'); if(b) b.disabled=!canSubmit(); const h=$('h10'); if(h) h.textContent=submitHint(); };
+const allReady = () => EVIDENCE.every(e=>e.ready());
+const canSubmit = () => allReady() && state.ev.signed && !state.ev.submitting && !state.ev.submitted;
+function submitHint(){ if(state.ev.submitted) return ''; if(!allReady()) return 'Complete the missing items above to submit.'; if(!state.ev.signed) return 'Tick the CISO attestation to submit.'; return ''; }
+function s10(){
+  const ev=state.ev, r=REGS[ev.reg];
+  const rows = EVIDENCE.map(e=>{ const ok=e.ready(); return `<div class="ev-row"><span class="ev-ic ${ok?'ok':'miss'}"></span>
+    <div><div class="ev-t">${e.t}</div><div class="ev-d">${e.d}</div>${ok?`<div class="ev-sig">${sig(e.k)}…</div>`:''}</div>
+    <div class="ev-right">${ok?'<span class="pill green">ready · signed</span>':`<button class="btn btn-ghost btn-sm" onclick="goTo(${e.from})">Missing — go to step ${e.from}</button>`}</div></div>`; }).join('');
+  const done=SUB_STAGES.map((s,i)=>`<div class="${ev.stage>i?'ok':''}"><i></i>${s}</div>`).join('');
+  return `<h1 class="screen-title">Evidence to the Regulator</h1>
+  <p class="screen-sub">Everything done in the previous steps produced signed evidence. SENTINEL assembles it into one pack for the healthcare regulator — generated, not written up by hand.</p>
+  <div class="grid-2">
+    <div class="card">
+      <div class="eyebrow">Submission</div>
+      <div class="fgrid">
+        <div class="field"><label for="regSel">Regulator</label><select id="regSel" onchange="evReg(this.value)" ${ev.submitted||ev.submitting?'disabled':''}>${Object.entries(REGS).map(([k,v])=>`<option value="${k}" ${ev.reg===k?'selected':''}>${v.name}</option>`).join('')}</select></div>
+        <div class="field"><label for="typeSel">Submission type</label><select id="typeSel" onchange="evType(this.value)" ${ev.submitted||ev.submitting?'disabled':''}>${r.types.map((t,i)=>`<option value="${i}" ${ev.type===i?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
+      </div>
+      <div class="kv-row"><span class="kv-key">Device</span><span class="kv-val">Butterfly iQ probe fleet</span></div>
+      <div class="kv-row"><span class="kv-key">Channel</span><span class="kv-val">${r.channel}</span></div>
+      <div class="kv-row"><span class="kv-key">Items ready</span><span class="kv-val ${allReady()?'good':'warn'}">${EVIDENCE.filter(e=>e.ready()).length} of ${EVIDENCE.length}</span></div>
+      <label class="check" style="margin-top:10px"><input type="checkbox" ${ev.signed?'checked':''} ${ev.submitted||ev.submitting?'disabled':''} onchange="evSign(this.checked)"> I attest, as CISO, that this pack is complete and accurate.</label>
+      <div class="row-actions" style="margin-top:12px"><button class="btn btn-primary" id="subBtn" onclick="submitPack()" ${canSubmit()?'':'disabled'}>${ev.submitted?'✓ Submitted':ev.submitting?'<span class="spinner"></span> Submitting…':'Seal &amp; submit pack'}</button><span class="hint" id="h10">${submitHint()}</span></div>
+      ${ev.stage?`<div class="timeline" id="tl">${done}</div>`:''}
+      ${ev.submitted?`<div class="banner-done fade-in">✓ Evidence pack accepted · reference ${ev.ref}</div><p class="note">Simulated reference — nothing was sent to ${r.name}.</p>`:''}
+    </div>
+    <div class="card">
+      <div class="eyebrow">Evidence pack · ${EVIDENCE.length} items</div>
+      ${rows}
+    </div>
+  </div>
+  <div class="callout purple"><strong>What changes for the board:</strong> compliance becomes a by-product of operating the fleet. The same signed records answer the regulator, hospital security questionnaires and internal audit.</div>
+  <p class="note">Simulation for illustration. Submission types and channels are examples; the actual filing route is agreed with Butterfly’s regulatory affairs team.</p>`;
+}
+window.submitPack = () => {
+  if(!canSubmit()) return; const ev=state.ev; ev.submitting=true; ev.stage=0; render();
+  SUB_STAGES.forEach((s,i)=>setTimeout(()=>{
+    ev.stage=i+1;
+    if(i===SUB_STAGES.length-1){ ev.submitting=false; ev.submitted=true; ev.ref=`SIM-${ev.reg.toUpperCase()}-${new Date().getFullYear()}-${hex(6).toUpperCase()}`; resolve([3]); }
+    if(state.screen===10) render();
+  },800*(i+1)));
+};
+
+const SCREENS=[s1,s2,s3,s4,s5,s6,s7,s8,s9,s10];
 function render(){
   const i=state.screen-1;
-  if(state.screen!==5) clearInterval(manualTimer);
+  if(state.screen!==6) clearInterval(manualTimer);
   $('topStep').textContent=`${state.screen}/${STEPS.length}`;
   $('topTitle').textContent=STEPS[i][0];
-  $('topBadge').textContent=mqMobile.matches ? `${state.screen} / ${STEPS.length}` : STEPS[i][1];
+  const badge = i===0 ? `${fmt(state.fleet)} iQ probes · ${state.rolled?'all':'0'} on PQC` : STEPS[i][1];
+  $('topBadge').textContent=mqMobile.matches ? `${state.screen} / ${STEPS.length}` : badge;
   $('content').innerHTML='<div class="fade-in">'+SCREENS[i]()+'</div>';
   renderSidebar();
-  if(state.screen===5) startManual();
-  if(state.screen===7) calc();
+  if(state.screen===3 && state.ob.step===2 && !state.ob.generated) paintWizNav();
+  if(state.screen===3 && state.dev.source==='manual' && !state.dev.done && !state.dev.stage) paintDevNav();
+  if(state.screen===6) startManual();
+  if(state.screen===8) calc();
 }
 window.render = render;
+window.copyText = copyText;
 render();
 }
 </script>
